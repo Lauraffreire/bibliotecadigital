@@ -8,27 +8,6 @@
   justify-content: center;
 }
 
-.reader-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  max-width: 1000px;
-}
-
-.reader-top button {
-  font-size: 12px;
-}
-
-#book-code {
-  font-size: 11px;
-  letter-spacing: .08em;
-  background: #e3e3d7;
-  padding: 9px 18px;
-  border-radius: 25px;
-}
-
 #book-name {
   margin: 12px 0;
 }
@@ -38,13 +17,8 @@
   display: flex;
   width: min(100%, calc((100svh - 280px)*1.42857));
   max-width: 1000px;
-  box-shadow: 0 15px 45px #24181625, 0 0 0 6px #fff;
   border-radius: 2px;
   perspective: 1500px;
-}
-
-#spread.opening-cover {
-  box-shadow: none;
 }
 
 .reader-leaf {
@@ -89,12 +63,7 @@
   isolation: isolate;
 }
 
-.sheet:first-child {
-  box-shadow: inset -12px 0 20px -16px #3d433c80;
-}
-
 .sheet:nth-child(2) {
-  box-shadow: inset 12px 0 20px -16px #3d433c80;
   border-left: 1px solid #cfcbbd;
 }
 
@@ -163,7 +132,7 @@
 
 .page-prose {
   padding: 11%;
-  font: 4cqw/1.7 Georgia, serif;
+  font: 4cqw/1.7 var(--sans);
   white-space: pre-wrap;
 }
 

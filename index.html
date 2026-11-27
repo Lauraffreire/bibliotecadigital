@@ -22,31 +22,27 @@
   </head>
   <body class="installation-site">
     <header>
-      <h1 class="installation-title">Pages of <em>you</em>.</h1>
-      <p class="installation-description">Um espaço para preservar e partilhar memórias de pessoas desaparecidas.</p>
+      <h1 class="installation-title" aria-label="Pages of You">
+        <span class="brand-wordmark" aria-hidden="true"><svg class="brand-lettering" aria-hidden="true" viewBox="0 -30 435 140"><g fill="currentColor" fill-rule="evenodd"><path transform="translate(0)" d="M0 1Q34-3 56 9Q72 17 69 33Q65 54 27 63L29 98 1 100Z"/><path transform="translate(77)" d="M0 99 39 1 63 0 106 96 76 100 64 75 36 75 27 99Z M40 61 58 60 48 35Z"/><path transform="translate(191)" d="M77 1 81 16Q54 15 42 32Q27 54 40 69Q49 81 67 80L67 63 55 62 55 48 94 45 92 91Q79 103 52 103Q19 104 5 80Q-9 55 9 29Q32-3 77 1Z"/><path transform="translate(293)" d="M0 2 65 0 67 17 30 19 30 39 65 37 66 55 30 57 31 82 68 80 69 101 2 100Z"/><path transform="translate(370)" d="M60 0 64 18Q21 19 45 43Q70 62 64 79Q57 104 7 101L1 77Q40 78 22 61Q-8 42 1 23Q13 0 60 0Z"/></g></svg><span class="brand-wordmark-line"><svg class="brand-lettering" aria-hidden="true" viewBox="0 -30 170 140"><g fill="currentColor" fill-rule="evenodd"><path transform="translate(0)" d="M49 0C78-2 98 21 96 52C94 81 73 102 47 102C18 101-2 80 0 48C1 23 27 0 49 0Z M55 16C43 23 33 39 34 54C34 72 41 82 48 84C57 78 61 63 60 46C60 33 59 20 55 16Z"/><path transform="translate(104)" d="M0 2 64 0 66 18 30 19 29 39 63 37 63 56 28 57 29 100 1 101Z"/></g></svg><span class="brand-you"><svg class="brand-lettering" aria-hidden="true" viewBox="0 -30 289 140"><g fill="currentColor" fill-rule="evenodd"><path transform="translate(0)" d="M0 10 24 0 47 33 67 0 93 6 57 60 56 102 21 102 33 55Z"/><path transform="translate(101)" d="M49 0C78-2 98 21 96 52C94 81 73 102 47 102C18 101-2 80 0 48C1 23 27 0 49 0Z M55 16C43 23 33 39 34 54C34 72 41 82 48 84C57 78 61 63 60 46C60 33 59 20 55 16Z"/><path transform="translate(205)" d="M0 1 30 2Q28 63 33 75Q42 94 49 73Q55 58 54 1L84 2Q85 46 80 70Q74 100 45 102Q10 104 3 72Q-1 52 0 1Z"/></g></svg></span><svg class="brand-lettering" aria-hidden="true" viewBox="0 -30 34 140"><g fill="currentColor" fill-rule="evenodd"><path transform="translate(0)" d="M0 75 33 73 34 106 2 108Z"/></g></svg></span></span>
+      </h1>
     </header>
     <main id="installation" tabindex="-1">
       <section id="shelf" aria-label="Estante de livros">
       </section>
-      <button id="shelf-left" class="shelf-slide" data-dwell aria-label="Ver livros à esquerda" hidden>‹</button>
-      <button id="shelf-right" class="shelf-slide" data-dwell aria-label="Ver livros à direita" hidden>›</button>
+      <button id="shelf-left" class="shelf-slide" data-dwell aria-label="Ver livros à esquerda" hidden></button>
+      <button id="shelf-right" class="shelf-slide" data-dwell aria-label="Ver livros à direita" hidden></button>
       <section id="reader" hidden aria-label="Livro aberto">
-        <div class="reader-top">
-          <button id="return-shelf" data-dwell>← Voltar à estante</button>
-          <span id="book-code">
-          </span>
-          <small class="book-code-help">Usa este código no site para contribuir com uma memória.</small>
-        </div>
+        <button id="return-shelf" data-dwell aria-label="Voltar à estante"></button>
         <h2 id="book-name">
         </h2>
         <div id="cover-preview" hidden></div>
         <div id="spread">
         </div>
         <nav class="pagination" aria-label="Folhear livro">
-          <button id="previous" data-dwell data-dwell-repeat aria-label="Páginas anteriores">←</button>
+          <button id="previous" data-dwell data-dwell-repeat aria-label="Páginas anteriores"></button>
           <span id="page-status" role="status">
           </span>
-          <button id="next" data-dwell data-dwell-repeat aria-label="Páginas seguintes">→</button>
+          <button id="next" data-dwell data-dwell-repeat aria-label="Páginas seguintes"></button>
         </nav>
       </section>
     </main>
@@ -63,7 +59,7 @@
       </i>
     </div>
     <dialog id="photo-view">
-      <button class="close" aria-label="Fechar fotografia">×</button>
+      <button class="close" aria-label="Fechar fotografia"><svg class="close-cross" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 1 12 9 20 1 23 4 15 12 23 20 20 23 12 15 4 23 1 20 9 12 1 4Z"/></svg></button>
       <img alt="">
       <p>Junta os dedos ou retira a mão para voltar.</p>
     </dialog>

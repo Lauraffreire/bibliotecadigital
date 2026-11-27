@@ -59,20 +59,6 @@
     width: 100%;
   }
 
-  .reader-top {
-    gap: 5px;
-  }
-
-  .reader-top button {
-    padding: 9px;
-    font-size: 10px;
-  }
-
-  #book-code {
-    font-size: 9px;
-    padding: 8px;
-  }
-
   footer {
     padding: 20px;
     font-size: 11px;

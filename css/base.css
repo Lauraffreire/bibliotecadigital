@@ -16,7 +16,7 @@
   --olive: #8c914f;
   --blue: #70988a;
   --yellow: var(--red);
-  --sans: 'Manrope', 'Trebuchet MS', Arial, sans-serif;
+  --sans: 'Manrope', sans-serif;
   --serif: var(--sans);
   --display-font: var(--sans);
 }

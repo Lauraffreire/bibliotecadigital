@@ -58,7 +58,7 @@ select {
 
 .installation-site .spine {
   border-radius: 7px 7px 0 0;
-  box-shadow: inset 3px 0 #ffffff30;
+  box-shadow: none;
 }
 
 .installation-site .spine span {
@@ -97,7 +97,8 @@ select {
 
 .installation-site #return-shelf,
 .installation-site #previous,
-.installation-site #next {
+.installation-site #next,
+body.installation-site .shelf-slide {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -107,10 +108,11 @@ select {
   height: 44px;
   min-height: 44px;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--ink);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f4e6cc;
+  box-shadow: none;
   font-size: 0;
   line-height: 1;
   text-decoration: none;
@@ -133,23 +135,25 @@ select {
   text-align: left;
 }
 
-.installation-site #return-shelf::before,
-.installation-site #previous::before,
-.installation-site #next::before {
+/* O mesmo desenho recortado dos bot?es do site. */
+.installation-site :is(#return-shelf, #previous, #next, .shelf-slide)::before {
   content: '';
   display: block;
-  position: static;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  margin: 0;
+  width: 70%;
+  aspect-ratio: 100 / 69;
+  flex: none;
   background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 12H5m6-6-6 6 6 6' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 69'%3E%3Cpath d='M99 28H34L51 12 42 1 1 30V39L42 68 51 56 34 41H99Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.installation-site #next::before {
-  transform: rotate(180deg);
+.installation-site :is(#next, #shelf-right)::before { transform: scaleX(-1); }
+
+body.installation-site .shelf-slide {
+  width: var(--arrow-size);
+  height: var(--arrow-size);
 }
+
+body.installation-site .shelf-slide[hidden] { display: none; }
 
 .installation-site {
   background: var(--green);
@@ -163,13 +167,6 @@ select {
 
 .installation-site #shelf {
   border-bottom: clamp(3px, .85dvh, 7px) solid var(--paper);
-}
-
-.installation-site .reader-top {
-  background: var(--paper);
-  color: var(--green);
-  padding: 10px 16px;
-  border-radius: 10px;
 }
 
 .installation-site .spine.selected,
@@ -198,27 +195,21 @@ body.installation-site {
   align-items: flex-start;
   justify-content: center;
   gap: clamp(6px, 1.2dvh, 12px);
-  padding: clamp(12px, 3dvh, 30px) clamp(18px, 3vw, 56px) 0;
+  padding: var(--corner-top) var(--corner-right) 0 var(--corner-left);
 }
 
 .installation-site h1.installation-title {
+  width: clamp(96px, 10vw, 150px);
   margin: 0;
-  color: var(--paper);
-  font: 800 clamp(26px, min(5.5vw, 7.5dvh), 56px)/1.08 var(--sans);
-  letter-spacing: -.035em;
-  white-space: nowrap;
 }
 
-.installation-site .installation-title em {
-  color: var(--ink);
-  font-style: normal;
-}
-
-.installation-description {
-  margin: 0;
-  font-size: clamp(.75rem, min(1.25vw, 2.1dvh), 1rem);
-  font-weight: 700;
-}
+.brand-wordmark { display: block; width: 100%; color: #fffdfd; }
+.brand-lettering { display: block; width: 100%; }
+.brand-wordmark > svg { width: 74%; margin-bottom: 3%; }
+.brand-wordmark-line { display: flex; align-items: end; margin-left: 3%; gap: 4%; }
+.brand-wordmark-line > svg:first-child { width: 33%; }
+.brand-wordmark-line > svg:last-child { width: 6%; }
+.brand-you { display: block; width: 51%; color: #680e0e; }
 
 .installation-site #installation {
   flex: 1 1 0;
@@ -276,35 +267,49 @@ body.installation-site {
   content: none;
 }
 
+/* Lombadas da refer?ncia para os livros sem desenho personalizado. */
+.installation-site #shelf [data-shelf-style] {
+  --spine-stripe: #f4e6cc;
+  --spine-shape: polygon(5% 1%, 95% 0, 100% 3%, 98% 97%, 94% 100%, 5% 99%, 0 96%, 2% 4%);
+  background: var(--spine-bands), var(--spine-color);
+  border-radius: 0;
+  clip-path: var(--spine-shape);
+}
+
 .installation-site #shelf [data-shelf-style="0"] {
-  background: linear-gradient(#872318 89%, var(--green) 89% 91%, #872318 91%);
+  --spine-color: #f4e6cc;
+  --spine-stripe: #680e0e;
+  --spine-bands: linear-gradient(transparent 10%, var(--spine-stripe) 10% 13%, transparent 13% 17%, var(--spine-stripe) 17% 20%, transparent 20% 90%, var(--spine-stripe) 90% 93%, transparent 93%);
+  color: #680e0e;
 }
 
 .installation-site #shelf [data-shelf-style="1"] {
-  background: linear-gradient(var(--red) 6%, var(--green) 6% 11%, var(--red) 11% 12.5%,
-    var(--green) 12.5% 14%, var(--red) 14% 88%, var(--green) 88% 89.5%,
-    var(--red) 89.5% 91%, var(--green) 91% 95%, var(--red) 95%);
+  --spine-color: #680e0e;
+  --spine-bands: linear-gradient(transparent 82%, var(--spine-stripe) 82% 85%, transparent 85% 90%, var(--spine-stripe) 90% 93%, transparent 93%);
 }
 
 .installation-site #shelf [data-shelf-style="2"] {
-  border-radius: 22% / 5%;
-  background: linear-gradient(var(--paper) 17.5%, var(--green) 17.5% 19%, var(--paper) 19%);
-  color: var(--ink);
+  --spine-color: #f43220;
+  --spine-bands: linear-gradient(transparent 7%, var(--spine-stripe) 7% 10%, transparent 10% 14%, var(--spine-stripe) 14% 17%, transparent 17%);
 }
 
 .installation-site #shelf [data-shelf-style="3"] {
-  background: linear-gradient(var(--ink) 88%, var(--green) 88% 89.6%, var(--ink) 89.6% 91.2%,
-    var(--green) 91.2% 92.8%, var(--ink) 92.8%);
+  --spine-color: #2b201d;
+  --spine-bands: linear-gradient(transparent 9%, var(--spine-stripe) 9% 12%, transparent 12% 18%, var(--spine-stripe) 18% 21%, transparent 21%);
 }
 
 .installation-site #shelf [data-shelf-style="4"] {
-  border-radius: 22% / 5%;
-  background: linear-gradient(#872318 8%, var(--green) 8% 9.4%, #872318 9.4% 10.5%,
-    var(--green) 10.5% 15%, #872318 15%);
+  --spine-color: #a13b38;
+  --spine-bands: linear-gradient(transparent 10%, var(--spine-stripe) 10% 13%, transparent 13%);
 }
 
 .installation-site #shelf [data-shelf-style="5"] {
-  background: linear-gradient(var(--red) 90%, var(--green) 90% 95%, var(--red) 95%);
+  --spine-color: #f43220;
+  --spine-bands: linear-gradient(transparent 86%, var(--spine-stripe) 86% 89%, transparent 89%);
+}
+
+.installation-site #shelf [data-shelf-style]:is(:hover, .selected, :focus-visible) {
+  box-shadow: inset 0 0 0 3px #fffdfd;
 }
 
 .installation-site footer {
@@ -343,40 +348,6 @@ body.installation-site {
   min-height: 0;
 }
 
-.installation-site #reader .reader-top {
-  position: fixed;
-  top: max(20px, env(safe-area-inset-top));
-  right: max(20px, env(safe-area-inset-right));
-  z-index: 10;
-  display: block;
-  width: auto;
-  max-width: none;
-  padding: 0;
-  background: none;
-  border-radius: 0;
-}
-
-.installation-site .book-code-help {
-  display: block;
-  max-width: none;
-  margin-top: 8px;
-  margin-left: auto;
-  color: var(--paper);
-  font-size: 10px;
-  line-height: 1.5;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.installation-site #book-code {
-  display: block;
-  padding: 7px 10px;
-  font-size: 10px;
-  background: var(--paper);
-  color: var(--green);
-  border-radius: 6px;
-}
-
 .installation-site #reader #book-name {
   margin: 0;
   font-size: clamp(18px, 3vh, 26px);
@@ -398,15 +369,23 @@ body.installation-site {
 #cover-preview > .sheet {
   width: 50%;
   height: 100%;
-  border-radius: 2px 6px 6px 2px;
-  box-shadow: 8px 8px 0 -3px #dbc6b6, 0 12px 28px #24181655;
 }
 
-.plain-cover .page-prose {
-  color: white;
-  text-shadow: 0 1px 5px #241816;
+.installation-site .closed-book-cover {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  clip-path: polygon(4% 0, 94% 0, 100% 4%, 100% 96%, 96% 100%, 4% 100%, 0 97%, 0 3%);
 }
 
+.closed-book-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #f4e6cc;
+  clip-path: polygon(95.5% 2.5%, 98.4% 4.4%, 98.4% 95.5%, 95.3% 98.4%, 5% 98.4%, 3.8% 96.6%, 94.8% 96.6%, 95.5% 95%);
+  pointer-events: none;
+}
 
 .installation-site #reader .pagination {
   margin: 0;
@@ -421,27 +400,31 @@ body.installation-site {
   top: clamp(72px, 12dvh, 120px);
 }
 
+.installation-site {
+  --corner-top: max(clamp(12px, 2.5vw, 34px), env(safe-area-inset-top));
+  --corner-left: max(clamp(12px, 3vw, 42px), env(safe-area-inset-left));
+  --corner-right: max(clamp(12px, 3vw, 42px), env(safe-area-inset-right));
+}
+
 .installation-site #return-shelf {
   position: fixed;
-  inset: max(clamp(32px, 5dvh, 48px), env(safe-area-inset-top)) auto auto
-    max(clamp(44px, 3.6vw, 64px), env(safe-area-inset-left));
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
+  inset: var(--corner-top) auto auto var(--corner-left);
+  width: clamp(48px, 4vw, 72px);
+  height: clamp(48px, 4vw, 72px);
   margin: 0;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 0;
-  line-height: 1;
+  z-index: 20;
 }
+
+.installation-site #return-shelf::before { width: 86%; }
+
+.installation-site #photo-view .close {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+}
+
+.close-cross { display: block; width: 20px; height: 20px; }
 
 .spine {
   position: relative;

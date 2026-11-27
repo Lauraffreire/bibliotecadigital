@@ -37,13 +37,14 @@
     const logo = document.querySelector('.installation-title');
     const invitation = document.querySelector('footer .website-invitation');
     const shelf = document.querySelector('#shelf');
-    assert(logo.nextElementSibling.matches('.installation-description') &&
+    assert(logo.querySelector('.brand-wordmark') && !logo.nextElementSibling &&
       invitation.getBoundingClientRect().top >= shelf.getBoundingClientRect().bottom &&
       getComputedStyle(invitation.querySelector('a')).textDecorationLine === 'none',
-      'Descrição sob o logótipo e convite sob a estante');
+      'Logótipo sem descrição e convite sob a estante');
     const defaultSpine = document.querySelector('.spine-preset');
     assert(defaultSpine.dataset.shelfStyle === '0' &&
-      getComputedStyle(defaultSpine).backgroundImage.includes('rgb(135, 35, 24)'),
+      getComputedStyle(defaultSpine).backgroundColor === 'rgb(244, 230, 204)' &&
+      getComputedStyle(defaultSpine).clipPath.startsWith('polygon('),
       'Os livros sem lombada escolhida usam o desenho da referência');
     assert([...shelf.children].every(spine => {
       const {width, height} = spine.getBoundingClientRect();

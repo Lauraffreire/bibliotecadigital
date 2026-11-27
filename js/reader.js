@@ -72,7 +72,6 @@ function openBook(id) {
   $('#shelf').inert = true;
   $('#reader').hidden = false;
   $('#book-name').textContent = book.name;
-  $('#book-code').textContent = 'Código · ' + (book.code || 'POY-' + book.id.slice(0, 8).toUpperCase());
   coverClosed = true;
   $('#spread').hidden = true;
   $('#cover-preview').hidden = false;
@@ -96,9 +95,16 @@ function openBook(id) {
 }
 
 function renderCover() {
-  $('#cover-preview').innerHTML = currentBook.coverDesign ? designHTML(currentBook.coverDesign) :
-    '<div class="sheet plain-cover" style="background-color:' + color(currentBook.spine?.background || currentBook.color) +
-    '"><div class="page-prose"><h3>' + escapeText(currentBook.name) + '</h3></div></div>';
+  const preview = $('#cover-preview');
+  const cover = currentBook.coverDesign || {
+    background: /^#[0-9a-f]{6}$/i.test(currentBook.color) ? currentBook.color : '#697658',
+    elements: [{
+      type: 'text', text: currentBook.name || 'O meu livro', x: 55, y: 65, width: 490, height: 180,
+      rotation: 0, color: '#ffffff', fontSize: 48, align: 'left'
+    }]
+  };
+  preview.innerHTML = designHTML(cover);
+  preview.firstElementChild.classList.add('closed-book-cover');
 }
 
 function coverSlotBounds() {
@@ -168,11 +174,7 @@ function designHTML(design) {
       const style = (window.PoyObjects?.style(item) || '') + 'left:' + number(item.x, 0, 600) / 6 + '%;top:' + number(item.y, 0, 840) / 8.4 +
         '%;width:' + number(item.width, 1, 600, 180) / 6 + '%;height:' + number(item.height, 1, 840, 180) /
         8.4 + '%;transform:rotate(' + number(item.rotation, -180, 180) + 'deg);font-size:' + number(item
-          .fontSize, 1, 160, 24) / 6 + 'cqw;font-family:' + ({
-          sans: 'Arial',
-          serif: 'Georgia',
-          mono: 'monospace'
-        } [item.font] || 'Arial') + ';text-align:' + (['left', 'center', 'right'].includes(item.align) ?
+          .fontSize, 1, 160, 24) / 6 + 'cqw;font-family:var(--sans);text-align:' + (['left', 'center', 'right'].includes(item.align) ?
           item.align : 'left') + ';font-weight:' + (item.bold ? 700 : 400) + ';color:' + color(item.color) +
         ';background:' + (item.type === 'text' || ['clip', 'sticker', 'stroke', 'photo'].includes(item
           .type) ? 'transparent' : color(item.color)) + ';border-radius:' + (item.type === 'ellipse' ?
