@@ -1,0 +1,474 @@
+.spine.spine-pattern-none {
+  background-image: none;
+}
+
+.spine.spine-pattern-lines {
+  background-image: repeating-linear-gradient(0deg, transparent 0 23px, var(--spine-pattern-color, #ffffff) 23px 24px);
+}
+
+.spine.spine-pattern-grid {
+  background-image: linear-gradient(var(--spine-pattern-color, #ffffff) 1px, transparent 1px), linear-gradient(90deg, var(--spine-pattern-color, #ffffff) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.spine.spine-pattern-dots {
+  background-image: radial-gradient(circle, var(--spine-pattern-color, #ffffff) 1px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.spine.spine-pattern-stripes {
+  background-image: repeating-linear-gradient(135deg, transparent 0 12px, var(--spine-pattern-color, #ffffff) 12px 16px, transparent 16px 24px);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--sans);
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+.installation-site header {
+  border-bottom: 1px solid var(--line);
+}
+
+.installation-site h1 {
+  font: 800 clamp(32px, 4.1vw, 64px)/1.08 var(--sans);
+  letter-spacing: -.055em;
+  margin: 18px 0;
+}
+
+.installation-site #shelf {
+  position: relative;
+  border-bottom: 7px solid var(--green);
+  box-shadow: none;
+  padding-bottom: 0;
+}
+
+.installation-site .spine {
+  border-radius: 7px 7px 0 0;
+  box-shadow: inset 3px 0 #ffffff30;
+}
+
+.installation-site .spine span {
+  font: 700 clamp(19px, 2.2vw, 30px)/1.2 var(--sans);
+  letter-spacing: -.025em;
+}
+
+.installation-site .spine::after {
+  content: '';
+  width: 18px;
+  height: 5px;
+  margin: auto;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.installation-site button {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.installation-site #book-name {
+  font: 700 26px/1.2 var(--sans);
+  letter-spacing: -.035em;
+}
+
+.installation-site footer {
+  border-color: var(--line);
+}
+
+.installation-site dialog {
+  background: var(--paper);
+  border-color: var(--line);
+  border-radius: 16px;
+}
+
+.installation-site #return-shelf,
+.installation-site #previous,
+.installation-site #next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.installation-site #instruction {
+  max-width: 100%;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.installation-site #instruction[data-side="right"] {
+  justify-self: end;
+  text-align: right;
+}
+
+.installation-site #instruction[data-side="left"] {
+  justify-self: start;
+  text-align: left;
+}
+
+.installation-site #return-shelf::before,
+.installation-site #previous::before,
+.installation-site #next::before {
+  content: '';
+  display: block;
+  position: static;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin: 0;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 12H5m6-6-6 6 6 6' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.installation-site #next::before {
+  transform: rotate(180deg);
+}
+
+.installation-site {
+  background: var(--green);
+  color: var(--paper);
+}
+
+.installation-site header,
+.installation-site footer {
+  border: 0;
+}
+
+.installation-site #shelf {
+  border-bottom: clamp(3px, .85dvh, 7px) solid var(--paper);
+}
+
+.installation-site .reader-top {
+  background: var(--paper);
+  color: var(--green);
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+
+.installation-site .spine.selected,
+.installation-site .spine:hover {
+  outline-color: #fff;
+}
+
+.installation-site #book-name {
+  color: var(--paper);
+}
+
+html:has(body.installation-site) {
+  height: 100%;
+  overflow: hidden;
+}
+
+body.installation-site {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.installation-site header {
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(6px, 1.2dvh, 12px);
+  padding: clamp(12px, 3dvh, 30px) clamp(18px, 3vw, 56px) 0;
+}
+
+.installation-site h1.installation-title {
+  margin: 0;
+  color: var(--paper);
+  font: 800 clamp(26px, min(5.5vw, 7.5dvh), 56px)/1.08 var(--sans);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+.installation-site .installation-title em {
+  color: var(--ink);
+  font-style: normal;
+}
+
+.installation-description {
+  margin: 0;
+  font-size: clamp(.75rem, min(1.25vw, 2.1dvh), 1rem);
+  font-weight: 700;
+}
+
+.installation-site #installation {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 0 6vw;
+  container-type: size;
+}
+
+.installation-site #installation > :is(#shelf, .shelf-slide) {
+  --slot: min(100cqw / 8.1, max(0px, (100cqh - 24px) / 4.65));
+}
+
+.installation-site #installation > .shelf-slide {
+  --arrow-size: clamp(32px, 5vw, 48px);
+  --arrow-offset: max(4px, calc(50% - var(--slot) * 4.05 - var(--arrow-size) - 8px));
+}
+
+.installation-site #shelf {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  justify-content: flex-start;
+  overflow: hidden;
+  gap: calc(var(--slot) * .25);
+  width: min(100%, calc(var(--slot) * 8.1));
+  margin-inline: auto;
+  padding: 18px calc(var(--slot) * .42) 0;
+}
+
+.installation-site #shelf .spine {
+  flex: 0 0 var(--slot);
+  width: var(--slot);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1 / 4.65;
+  transform: none;
+  border-radius: var(--spine-radius, 0);
+  padding: 0;
+  box-shadow: none;
+}
+
+.installation-site #shelf .spine-leaning {
+  /* A deslocação do topo acompanha o intervalo de um quarto da largura. */
+  transform: rotate(3.1deg);
+  transform-origin: bottom center;
+}
+
+.installation-site #shelf .spine span {
+  font-size: var(--spine-font-size, min(calc(var(--slot) * .34), 1.5rem));
+}
+
+.installation-site #shelf .spine::before,
+.installation-site #shelf .spine::after {
+  content: none;
+}
+
+.installation-site #shelf [data-shelf-style="0"] {
+  background: linear-gradient(#872318 89%, var(--green) 89% 91%, #872318 91%);
+}
+
+.installation-site #shelf [data-shelf-style="1"] {
+  background: linear-gradient(var(--red) 6%, var(--green) 6% 11%, var(--red) 11% 12.5%,
+    var(--green) 12.5% 14%, var(--red) 14% 88%, var(--green) 88% 89.5%,
+    var(--red) 89.5% 91%, var(--green) 91% 95%, var(--red) 95%);
+}
+
+.installation-site #shelf [data-shelf-style="2"] {
+  border-radius: 22% / 5%;
+  background: linear-gradient(var(--paper) 17.5%, var(--green) 17.5% 19%, var(--paper) 19%);
+  color: var(--ink);
+}
+
+.installation-site #shelf [data-shelf-style="3"] {
+  background: linear-gradient(var(--ink) 88%, var(--green) 88% 89.6%, var(--ink) 89.6% 91.2%,
+    var(--green) 91.2% 92.8%, var(--ink) 92.8%);
+}
+
+.installation-site #shelf [data-shelf-style="4"] {
+  border-radius: 22% / 5%;
+  background: linear-gradient(#872318 8%, var(--green) 8% 9.4%, #872318 9.4% 10.5%,
+    var(--green) 10.5% 15%, #872318 15%);
+}
+
+.installation-site #shelf [data-shelf-style="5"] {
+  background: linear-gradient(var(--red) 90%, var(--green) 90% 95%, var(--red) 95%);
+}
+
+.installation-site footer {
+  flex: 0 0 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 3px;
+  padding: 10px 4px 2px;
+  text-align: center;
+}
+
+.installation-site #collection-status:empty { display: none; }
+
+@media (max-height: 500px), (max-width: 600px) {
+  .installation-site footer {
+    padding-top: 8px;
+    font-size: 10px;
+  }
+}
+
+.installation-site.reading header,
+.installation-site.reading .website-invitation {
+  display: none;
+}
+
+.installation-site #reader {
+  inset: 0 5vw 12px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  align-content: stretch;
+  gap: 12px;
+  min-height: 0;
+}
+
+.installation-site #reader .reader-top {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  z-index: 10;
+  display: block;
+  width: auto;
+  max-width: none;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.installation-site .book-code-help {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  margin-left: auto;
+  color: var(--paper);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.installation-site #book-code {
+  display: block;
+  padding: 7px 10px;
+  font-size: 10px;
+  background: var(--paper);
+  color: var(--green);
+  border-radius: 6px;
+}
+
+.installation-site #reader #book-name {
+  margin: 0;
+  font-size: clamp(18px, 3vh, 26px);
+}
+
+.installation-site #reader :is(#spread, #cover-preview) {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 10 / 7;
+  max-width: 100%;
+  min-height: 0;
+}
+
+.installation-site #cover-preview {
+  display: flex;
+  justify-content: flex-end;
+}
+
+#cover-preview > .sheet {
+  width: 50%;
+  height: 100%;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 8px 8px 0 -3px #dbc6b6, 0 12px 28px #24181655;
+}
+
+.plain-cover .page-prose {
+  color: white;
+  text-shadow: 0 1px 5px #241816;
+}
+
+
+.installation-site #reader .pagination {
+  margin: 0;
+  padding: 6px 14px;
+}
+
+.installation-site #reader:has(#cover-preview:not([hidden])) .pagination {
+  visibility: hidden;
+}
+
+.installation-site.reading #reader {
+  top: clamp(72px, 12dvh, 120px);
+}
+
+.installation-site #return-shelf {
+  position: fixed;
+  inset: max(clamp(32px, 5dvh, 48px), env(safe-area-inset-top)) auto auto
+    max(clamp(44px, 3.6vw, 64px), env(safe-area-inset-left));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0;
+  line-height: 1;
+}
+
+.spine {
+  position: relative;
+  isolation: isolate;
+}
+
+.spine-art {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.installation-site .website-invitation {
+  margin: 0;
+  color: var(--paper);
+  font-size: clamp(12px, 1.2vw, 16px);
+  line-height: 1.5;
+  text-align: center;
+}
+.installation-site .website-invitation a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
