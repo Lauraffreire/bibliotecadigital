@@ -24,6 +24,7 @@ async function loadBooks() {
       returnToShelf();
     } else {
       currentBook = updated;
+      renderReaderHeading();
       readingPages = bookPages(updated);
       spreadIndex = Math.min(spreadIndex, Math.max(0, Math.ceil(readingPages.length / 2) - 1));
       if (coverClosed) renderCover();

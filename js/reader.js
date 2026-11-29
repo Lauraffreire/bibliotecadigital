@@ -57,6 +57,13 @@ function bookPages(book) {
   return pages;
 }
 
+function renderReaderHeading() {
+  const code = typeof currentBook.code === 'string' ? currentBook.code.trim() : '';
+  $('#book-name').textContent = currentBook.name;
+  $('#book-code').textContent = code;
+  $('#book-contribution').hidden = !code;
+}
+
 function openBook(id) {
   const book = books.find(item => item.id === id);
   if (!book) return;
@@ -71,7 +78,7 @@ function openBook(id) {
   document.body.classList.add('reading');
   $('#shelf').inert = true;
   $('#reader').hidden = false;
-  $('#book-name').textContent = book.name;
+  renderReaderHeading();
   coverClosed = true;
   $('#spread').hidden = true;
   $('#cover-preview').hidden = false;

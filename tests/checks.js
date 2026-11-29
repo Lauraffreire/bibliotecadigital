@@ -64,6 +64,11 @@
       corners: 'straight'};
     renderShelf();
     const customSpine = document.querySelector('.spine-preset');
+    const spineBounds = customSpine.getBoundingClientRect();
+    const titleBounds = customSpine.querySelector('span').getBoundingClientRect();
+    assert(Math.abs(titleBounds.left + titleBounds.width / 2 - spineBounds.left - spineBounds.width / 2) < 1 &&
+      Math.abs(titleBounds.top + titleBounds.height / 2 - spineBounds.top - spineBounds.height / 2) < 1,
+      'Centrar o título nos dois eixos da lombada');
     assert(getComputedStyle(customSpine).backgroundColor === 'rgb(52, 86, 120)' &&
       getComputedStyle(customSpine.querySelector('.spine-art')).backgroundImage.includes('fedcba'),
       'Usar as cores personalizadas com o detalhe escolhido');
@@ -83,6 +88,10 @@
     processHands({landmarks:[closed]}, time);
     processHands({landmarks:[closed.map(p => ({...p,x:.5+(p.x-.5)*.7,y:.7+(p.y-.7)*.7}))]}, time + 250);
     const coverPreview = document.querySelector('#cover-preview');
+    assert(!document.querySelector('#book-contribution').hidden &&
+      document.querySelector('#book-code').textContent === testBook.code &&
+      document.querySelector('#book-contribution a').hash === '#codigo',
+      'Mostrar o código do livro e o acesso ao formulário de contribuição');
     assert(currentBook?.id === testBook.id && !coverPreview.hidden &&
       coverPreview.textContent.includes('Capa de teste') && document.querySelector('#spread').hidden,
       'Puxar o livro mostra a capa fechada');

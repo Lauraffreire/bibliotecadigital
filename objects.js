@@ -74,16 +74,33 @@ window.PoyObjects = (() => {
   ];
   const siteSpinePresets = [
     { id: 'site-outline', label: 'Contorno', background: '#241816', patternColor: '#a13b38', path: 'M4 5H96V295H4ZM4 29H96M4 36H96', strokeWidth: 3 },
-    { id: 'site-top-lines', label: 'Linhas no topo', background: '#570900', patternColor: '#a13b38', radius: '32% / 10%', path: 'M0 27H100M0 40H100', strokeWidth: 4 },
-    { id: 'site-bottom-lines', label: 'Linhas na base', background: '#241816', patternColor: '#a13b38', path: 'M0 262H100M0 274H100', strokeWidth: 5 },
-    { id: 'site-double-ends', label: 'Linhas nas pontas', background: '#ef3b2d', patternColor: '#a13b38', path: 'M0 26H100M0 41H100M0 266H100M0 281H100', strokeWidth: 5 },
-    { id: 'site-low-band', label: 'Faixa na base', background: '#fffdfd', patternColor: '#a13b38', radius: '32% / 9%', path: 'M0 239H100', strokeWidth: 6 },
-    { id: 'site-high-band', label: 'Faixa no topo', background: '#fffdfd', patternColor: '#a13b38', path: 'M0 35H100', strokeWidth: 15 }
+    { id: 'site-top-lines', label: 'Faixas no topo', background: '#680e0e', patternColor: '#f4e6cc', path: 'M0 22.5H100M0 43.5H100', strokeWidth: 8 },
+    { id: 'site-bottom-lines', label: 'Faixas na base', background: '#2b201d', patternColor: '#f4e6cc', path: 'M0 252H100M0 276H100', strokeWidth: 8 },
+    { id: 'site-double-ends', label: 'Faixas nas pontas', background: '#f4e6cc', patternColor: '#680e0e', textColor: '#680e0e', path: 'M0 34.5H100M0 55.5H100M0 274.5H100', strokeWidth: 8 },
+    { id: 'site-low-band', label: 'Faixa na base', background: '#f43220', patternColor: '#f4e6cc', path: 'M0 259.5H100', strokeWidth: 8 },
+    { id: 'site-high-band', label: 'Faixa no topo', background: '#f43220', patternColor: '#f4e6cc', path: 'M0 34.5H100', strokeWidth: 8 }
   ];
   const spinePreset = value => siteSpinePresets.find(preset => preset.id === value) ||
     spinePresets.find(preset => preset.id === value);
-  const spineTextColor = preset => preset.id === 'forest-lines' ? '#f7eed5' : '#10241c';
+  const spineTextColor = preset => preset.textColor ||
+    (preset.id.startsWith('site-') ? '#fffdfd' : preset.id === 'forest-lines' ? '#f7eed5' : '#10241c');
   const spineFormat = value => (spinePreset(value) || legacySpineFormats.includes(value)) ? value : 'plain';
+  const spineContours = [
+    '94% 0, 100% 2.4%, 98% 31%, 100% 73%, 99% 97.5%, 93% 100%, 7% 98.2%, 2% 95.8%, 0 65%, 2% 29%, 1% 3%, 5% 1.4%',
+    '92% 0, 100% 2.7%, 98% 42%, 99% 70%, 96% 97%, 90% 100%, 8% 98.1%, 2% 96.1%, 0 56%, 1% 3%, 5% 1.5%',
+    '93% 0, 100% 2.5%, 98% 25%, 99% 57%, 100% 96.6%, 94% 100%, 6% 98.5%, 1% 96.3%, 3% 61%, 0 35%, 1% 3%, 5% 1.5%',
+    '93% 0, 100% 2.7%, 99% 24%, 100% 56%, 98% 97%, 92% 100%, 1% 98.2%, 2% 73%, 0 47%, 1% 1.5%'
+  ];
+  const spineContour = (format, index = 0) => {
+    const model = {
+      'site-double-ends': 0,
+      'site-low-band': 1,
+      'site-high-band': 1,
+      'site-bottom-lines': 2,
+      'site-top-lines': 3
+    }[format];
+    return 'polygon(' + (spineContours[model ?? index % spineContours.length] || spineContours[0]) + ')';
+  };
   function spineArt(value, color='#ffffff') {
     const format=spineFormat(value), ink=/^#[a-f0-9]{6}$/i.test(color)?color:'#ffffff';
     const line=(path,width=1.5)=>`<path d="${path}" fill="none" stroke="${ink}" stroke-width="${width}"/>`;
@@ -109,5 +126,5 @@ window.PoyObjects = (() => {
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 300" preserveAspectRatio="none">${art}</svg>`;
     return "background-image:url('data:image/svg+xml,"+encodeURIComponent(svg).replace(/'/g,'%27')+"');";
   }
-  return {presets:presets.filter(preset=>preset.id!=='clip-binder'),shapes,findShape,find,svg,style,spinePresets,siteSpinePresets,spinePreset,spineTextColor,spineFormat,spineArt};
+  return {presets:presets.filter(preset=>preset.id!=='clip-binder'),shapes,findShape,find,svg,style,spinePresets,siteSpinePresets,spinePreset,spineTextColor,spineFormat,spineContour,spineArt};
 })();

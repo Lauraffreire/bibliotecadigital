@@ -28,12 +28,14 @@ function renderShelf() {
       (spine.direction === 'up' ? 'transform:rotate(180deg);' : '');
     const pattern = ['lines', 'grid', 'dots', 'stripes'].includes(spine.pattern) ? spine.pattern : 'none';
     const bookIndex = shelfStart + index;
-    const shelfStyle = !spine.format && !spine.background ? ' data-shelf-style="' + (bookIndex % 6) + '"' : '';
+    const shelfStyle = !spine.format && !spine.background ? ' data-shelf-style="' + (bookIndex % 4) + '"' : '';
+    const contour = PoyObjects.spineContour(PoyObjects.spineFormat(format), shelfStyle ? bookIndex : 0);
     const leaning = bookIndex % 3 === 1 && index + 1 < visibleBooks.length;
     return '<button class="spine spine-preset spine-pattern-' + pattern +
       (leaning ? ' spine-leaning' : '') + (selectedId === book.id ? ' selected' : '') +
       '" data-book="' + escapeText(book.id) + '"' + shelfStyle + ' style="--cover:' + color(background) +
       ';--spine-pattern-color:' + color(patternColor) + ';--spine-radius:' + radius +
+      ';clip-path:' + contour +
       '" aria-label="Abrir o livro de ' +
       escapeText(book.name) + '"><i class="spine-art" aria-hidden="true" style="' + PoyObjects.spineArt(format, patternColor) + '"></i><span style="' + textStyle + '">' + escapeText(title) + '</span></button>';
   }).join('');
