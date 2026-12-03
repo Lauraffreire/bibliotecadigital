@@ -4,7 +4,7 @@ const photoMotionSamples = new Map();
 let hasDevelopingPhotos = false;
 let finishPageTurn = () => {};
 let coverClosed = false;
-const shelfOpenHint = 'Põe a mão aberta sobre um livro, fecha-a e puxa-a para junto do corpo.';
+const coverGestureHint = 'Para abrir a capa, desliza a mão aberta da direita para a esquerda sobre o livro.';
 
 function updatePhotoReveal() {
   const progress = photoProgress.get(spreadIndex) || 0;
@@ -84,25 +84,21 @@ function openBook(id) {
   $('#cover-preview').hidden = false;
   renderCover();
   const cover = $('#cover-preview');
-  const front = cover.firstElementChild;
-  resetNavigation();
-  $('#return-shelf').focus({preventScroll: true});
   if (spineBounds?.width && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     const bounds = coverSlotBounds();
     const x = spineBounds.left + spineBounds.width / 2 - bounds.left - bounds.width / 2;
     const y = spineBounds.top + spineBounds.height / 2 - bounds.top - bounds.height / 2;
     const scale = Math.min(1, spineBounds.height / Math.max(1, bounds.height));
-    const opening = front.animate([
+    cover.firstElementChild.animate([
       {transform: `translate(${x}px, ${y}px) perspective(1200px) rotateY(78deg) scale(${scale})`},
       {transform: 'translate(0, 0) perspective(1200px) rotateY(0deg) scale(1)'}
     ], {duration: 660, easing: 'cubic-bezier(.22,.7,.25,1)'});
-    hint('A abrir o livro…');
-    opening.finished.then(() => {
-      if (currentBook === book && cover.firstElementChild === front) openCover();
-    }, () => {});
-  } else {
-    openCover();
   }
+  resetNavigation();
+  hint(coverGestureHint);
+  $('#return-shelf').focus({
+    preventScroll: true
+  });
 }
 
 function renderCover() {
@@ -167,7 +163,7 @@ function returnToShelf() {
   document.body.classList.remove('reading');
   $('#reader').hidden = true;
   $('#shelf').inert = false;
-  hint(shelfOpenHint);
+  hint('Percorre a estante com a mão. Fecha os dedos e puxa para abrir.');
   const button = [...$('#shelf').querySelectorAll('[data-book]')].find(node => node.dataset.book ===
     selectedId);
   button?.focus({

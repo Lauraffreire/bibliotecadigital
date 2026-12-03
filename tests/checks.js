@@ -85,70 +85,48 @@
     for (const tip of [8,12,16,20]) closed[tip] = {x:.52,y:.8,z:0};
     closed[4] = {x:.6,y:.72,z:0};
     const time = performance.now() + 2000;
-    const spineBox = document.querySelector('.spine.selected').getBoundingClientRect();
-    const bookX = 1 - (spineBox.left + spineBox.width / 2) / innerWidth;
-    const bookY = (spineBox.top + spineBox.height / 2) / innerHeight;
-    const poseAt = (pose, offset, width = 1, height = width, y = bookY) => {
-      processHands({landmarks: [pose.map(point => ({
-        ...point, x: bookX + (point.x - pose[9].x) * width, y: y + (point.y - pose[9].y) * height
-      }))]}, time + offset);
-    };
-    poseAt(closed, 0);
-    poseAt(closed, 200, .7);
-    poseAt(closed, 340, .7);
-    assert(!currentBook, 'Uma mão já fechada não abre o livro selecionado');
-    poseAt(hand(), 500, 1, 1, .01);
-    poseAt(hand(), 720, 1, 1, .01);
-    poseAt(closed, 800);
-    poseAt(closed, 950, .7);
-    poseAt(closed, 1100, .7);
-    assert(!currentBook, 'Preparar o gesto fora da lombada não abre o livro');
-    poseAt(hand(), 1250);
-    poseAt(hand(), 1470);
-    poseAt(closed, 1550);
-    poseAt(closed, 1700, .70);
-    poseAt(closed, 1870, .70);
-    poseAt(closed, 2030, .70);
-    assert(!currentBook, 'A redução de tamanho durante o fecho da mão não conta como recuo');
-    poseAt(hand(), 2150);
-    poseAt(hand(), 2370);
-    poseAt(closed, 2450);
-    poseAt(closed, 2600);
-    poseAt(closed, 2750);
-    poseAt(closed, 2900, .7, 1);
-    assert(!currentBook, 'Uma alteração só na largura da palma não abre o livro');
-    poseAt(hand(), 3050);
-    poseAt(hand(), 3270);
-    poseAt(closed, 3350);
-    poseAt(closed, 3500);
-    poseAt(closed, 3650);
-    poseAt(closed, 3750, .70);
-    poseAt(closed, 3950, .70);
-    assert(!currentBook, 'Um salto de deteção sem recuo gradual não abre o livro');
-    poseAt(closed, 4100);
-    poseAt(closed, 4250, .87);
-    poseAt(closed, 4380, .74);
-    assert(!currentBook, 'O recuo tem de se manter para abrir o livro');
-    poseAt(closed, 4570, .74);
+    processHands({landmarks:[closed]}, time - 2600);
+    processHands({landmarks:[closed]}, time);
+    processHands({landmarks:[closed.map(p => ({...p,x:.5+(p.x-.5)*.7,y:.7+(p.y-.7)*.7}))]}, time + 250);
     const coverPreview = document.querySelector('#cover-preview');
-    assert(currentBook?.id === testBook.id, 'Posicionar, fechar e puxar abre o livro selecionado');
     assert(!document.querySelector('#book-contribution').hidden &&
       document.querySelector('#book-code').textContent === testBook.code &&
       document.querySelector('#book-contribution a').hash === '#codigo',
       'Mostrar o código do livro e o acesso ao formulário de contribuição');
-    const animate = matchMedia('(prefers-reduced-motion: no-preference)').matches;
-    const coverBounds = animate ? coverSlotBounds() : null;
-    if (animate) {
-      poseAt(closed, 4640, .74);
-      const animations = coverPreview.getAnimations({subtree: true});
-      assert(animations.length > 0 && !coverPreview.hidden &&
-        coverPreview.textContent.includes('Capa de teste'), 'O livro sai da estante e roda para mostrar a capa');
-      await Promise.all(animations.map(animation => animation.finished));
+    assert(currentBook?.id === testBook.id && !coverPreview.hidden &&
+      coverPreview.textContent.includes('Capa de teste') && document.querySelector('#spread').hidden,
+      'Puxar o livro mostra a capa fechada');
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      assert(coverPreview.getAnimations({subtree: true}).length > 0, 'O livro sai da estante e roda para mostrar a capa');
     }
     assert(getComputedStyle(logo.closest('header')).display === 'none',
       'Logótipo e descrição ficam ocultos durante a leitura');
+    move(-1, time + 500);
+    assert(!coverPreview.hidden, 'O gesto de recuar mantém a capa fechada');
+    const coverBounds = coverSlotBounds();
+    const swipe = (start, positions, pose = hand, height = .5) => {
+      const y = (coverBounds.top + height * coverBounds.height) / innerHeight;
+      for (const [index, position] of positions.entries()) {
+        const x = (coverBounds.left + position * coverBounds.width) / innerWidth;
+        const points = pose(index);
+        processHands({landmarks: [points.map(point => ({
+          ...point, x: point.x - points[9].x + 1 - x, y: point.y - points[9].y + y
+        }))]}, time + start + index * 70);
+      }
+    };
+    swipe(1000, [.85, .83, .78, .76]);
+    assert(!coverPreview.hidden, 'Pequenos movimentos sobre a capa não abrem o livro');
+    swipe(1400, [.85, .66, .48, .25], () => closed);
+    assert(!coverPreview.hidden, 'Um deslize com a mão fechada não abre a capa');
+    swipe(1800, [.85, .66, .48, .25], hand, -.05);
+    assert(!coverPreview.hidden, 'Um deslize fora do livro não abre a capa');
+    swipe(2200, [.85, .66, .48, .25], index => index === 1 ? closed : hand());
+    assert(!coverPreview.hidden, 'Fechar a mão durante o deslize cancela o gesto');
+    swipe(2600, [.85, .85, .85, .25]);
+    assert(!coverPreview.hidden, 'Um salto de deteção sem passar pelo centro não abre a capa');
+    swipe(3000, [.62, .46, .28]);
     assert(spreadIndex === 0 && coverPreview.hidden && !document.querySelector('#spread').hidden &&
-      !document.querySelector('#next').disabled, 'O mesmo gesto abre a primeira dupla');
+      !document.querySelector('#next').disabled, 'O deslize com a mão aberta sobre a capa abre a primeira dupla');
     const firstSpread = document.querySelector('#spread');
     assert(firstSpread.children[0].textContent.trim() === 'Página de teste' &&
       firstSpread.children[1].textContent.trim() === 'Segunda página', 'Páginas 1 e 2 aparecem na ordem do editor');
@@ -171,13 +149,13 @@
     assert(getComputedStyle(firstSpread.firstElementChild).visibility === 'visible',
       'A página 1 fica visível à esquerda quando a capa assenta');
     assert(getComputedStyle(firstSpread).boxShadow !== 'none', 'A moldura aparece com o livro aberto');
-    processHands({landmarks:[closed]}, time + 4750);
+    processHands({landmarks:[closed]}, time + 1500);
     assert(document.querySelector('#instruction').textContent.includes('folhear') && !document.querySelector('#instruction').textContent.includes('abrir o livro'), 'Livro aberto apresenta instruções de leitura mesmo com a mão fechada');
     capture('leitura');
     const oldIndex = spreadIndex;
-    processHands({landmarks:[]}, time + 4800);
+    processHands({landmarks:[]}, time + 1550);
     assert(currentBook?.id === testBook.id && spreadIndex === oldIndex, 'Baixar a mão mantém o livro aberto');
-    const gestureStart = time + 5900;
+    const gestureStart = time + 3900;
     resetNavigation();
     for (let i=0;i<6;i++) processHands({landmarks:[hand().map(p=>({...p,x:p.x-.32}))]},gestureStart+i*100);
     assert(spreadIndex===0,'Mão já na lateral não ativa navegação sem passar pelo centro');
