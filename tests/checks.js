@@ -121,7 +121,9 @@
     assert(!coverPreview.hidden, 'Um deslize fora do livro não abre a capa');
     swipe(2200, [.85, .66, .48, .25], index => index === 1 ? closed : hand());
     assert(!coverPreview.hidden, 'Fechar a mão durante o deslize cancela o gesto');
-    swipe(2600, [.85, .66, .48, .25]);
+    swipe(2600, [.85, .85, .85, .25]);
+    assert(!coverPreview.hidden, 'Um salto de deteção sem passar pelo centro não abre a capa');
+    swipe(3000, [.85, .66, .48, .25]);
     assert(spreadIndex === 0 && coverPreview.hidden && !document.querySelector('#spread').hidden &&
       !document.querySelector('#next').disabled, 'O deslize com a mão aberta sobre a capa abre a primeira dupla');
     const firstSpread = document.querySelector('#spread');
@@ -152,7 +154,7 @@
     const oldIndex = spreadIndex;
     processHands({landmarks:[]}, time + 1550);
     assert(currentBook?.id === testBook.id && spreadIndex === oldIndex, 'Baixar a mão mantém o livro aberto');
-    const gestureStart = time + 3500;
+    const gestureStart = time + 3900;
     resetNavigation();
     for (let i=0;i<6;i++) processHands({landmarks:[hand().map(p=>({...p,x:p.x-.32}))]},gestureStart+i*100);
     assert(spreadIndex===0,'Mão já na lateral não ativa navegação sem passar pelo centro');

@@ -41,7 +41,9 @@ function detectCoverSwipe(palm, open, now) {
   }
   coverSwipe.lastSeen = now;
   coverSwipe.leftmost = Math.min(coverSwipe.leftmost, x);
-  return x <= .35 && coverSwipe.x - x >= .4 && now - coverSwipe.started >= 180;
+  if (x > .35 && x < .65) coverSwipe.crossedCenter = true;
+  return coverSwipe.crossedCenter && x <= .35 && coverSwipe.x - x >= .4 &&
+    now - coverSwipe.started >= 180;
 }
 
 // A lateral prepara o sentido; a chegada ao centro confirma uma única ação.
