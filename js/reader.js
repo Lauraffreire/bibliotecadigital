@@ -4,7 +4,7 @@ const photoMotionSamples = new Map();
 let hasDevelopingPhotos = false;
 let finishPageTurn = () => {};
 let coverClosed = false;
-const coverGestureHint = 'Move a mão da direita para a esquerda junto ao livro para abrir a capa.';
+const coverGestureHint = 'Para abrir a capa, desliza a mão aberta da direita para a esquerda sobre o livro.';
 
 function updatePhotoReveal() {
   const progress = photoProgress.get(spreadIndex) || 0;

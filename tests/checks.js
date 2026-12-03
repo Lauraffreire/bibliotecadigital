@@ -103,15 +103,27 @@
     move(-1, time + 500);
     assert(!coverPreview.hidden, 'O gesto de recuar mantém a capa fechada');
     const coverBounds = coverSlotBounds();
-    const swipeY = (coverBounds.top - 16) / innerHeight;
-    for (const [index, offset] of [.2, .1, -.12].entries()) {
-      const swipeX = (coverBounds.right + coverBounds.width * offset) / innerWidth;
-      processHands({landmarks: [closed.map(point => ({
-        ...point, x: point.x - closed[9].x + 1 - swipeX, y: point.y - closed[9].y + swipeY
-      }))]}, time + 1000 + index * 70);
-    }
+    const swipe = (start, positions, pose = hand, height = .5) => {
+      const y = (coverBounds.top + height * coverBounds.height) / innerHeight;
+      for (const [index, position] of positions.entries()) {
+        const x = (coverBounds.left + position * coverBounds.width) / innerWidth;
+        const points = pose(index);
+        processHands({landmarks: [points.map(point => ({
+          ...point, x: point.x - points[9].x + 1 - x, y: point.y - points[9].y + y
+        }))]}, time + start + index * 70);
+      }
+    };
+    swipe(1000, [.85, .83, .78, .76]);
+    assert(!coverPreview.hidden, 'Pequenos movimentos sobre a capa não abrem o livro');
+    swipe(1400, [.85, .66, .48, .25], () => closed);
+    assert(!coverPreview.hidden, 'Um deslize com a mão fechada não abre a capa');
+    swipe(1800, [.85, .66, .48, .25], hand, -.05);
+    assert(!coverPreview.hidden, 'Um deslize fora do livro não abre a capa');
+    swipe(2200, [.85, .66, .48, .25], index => index === 1 ? closed : hand());
+    assert(!coverPreview.hidden, 'Fechar a mão durante o deslize cancela o gesto');
+    swipe(2600, [.85, .66, .48, .25]);
     assert(spreadIndex === 0 && coverPreview.hidden && !document.querySelector('#spread').hidden &&
-      !document.querySelector('#next').disabled, 'O movimento da direita para a esquerda junto à capa abre a primeira dupla');
+      !document.querySelector('#next').disabled, 'O deslize com a mão aberta sobre a capa abre a primeira dupla');
     const firstSpread = document.querySelector('#spread');
     assert(firstSpread.children[0].textContent.trim() === 'Página de teste' &&
       firstSpread.children[1].textContent.trim() === 'Segunda página', 'Páginas 1 e 2 aparecem na ordem do editor');
@@ -140,7 +152,7 @@
     const oldIndex = spreadIndex;
     processHands({landmarks:[]}, time + 1550);
     assert(currentBook?.id === testBook.id && spreadIndex === oldIndex, 'Baixar a mão mantém o livro aberto');
-    const gestureStart = time + 2000;
+    const gestureStart = time + 3500;
     resetNavigation();
     for (let i=0;i<6;i++) processHands({landmarks:[hand().map(p=>({...p,x:p.x-.32}))]},gestureStart+i*100);
     assert(spreadIndex===0,'Mão já na lateral não ativa navegação sem passar pelo centro');

@@ -22,25 +22,26 @@ function resetNavigation() {
   coverSwipe = null;
 }
 
-function detectCoverSwipe(palm, now) {
+function detectCoverSwipe(palm, open, now) {
   const bounds = coverSlotBounds();
-  const x = (1 - palm.x) * innerWidth;
-  const y = palm.y * innerHeight;
-  const padX = Math.max(48, bounds.width * .45);
-  const padY = Math.max(40, bounds.height * .25);
-  if (!bounds.width || now - lastGesture < 300 || x < bounds.left - padX ||
-      x > bounds.right + padX || y < bounds.top - padY || y > bounds.bottom + padY) {
+  const x = ((1 - palm.x) * innerWidth - bounds.left) / bounds.width;
+  const y = (palm.y * innerHeight - bounds.top) / bounds.height;
+  if (!open || !bounds.width || !bounds.height || now - lastGesture < 300 ||
+      x < 0 || x > 1 || y < 0 || y > 1) {
     coverSwipe = null;
     return false;
   }
-  if (!coverSwipe || now - coverSwipe.lastSeen > 350 || now - coverSwipe.started > 1100 ||
-      x > coverSwipe.x || Math.abs(y - coverSwipe.y) > Math.max(48, bounds.height * .35)) {
-    coverSwipe = {x, y, started: now, lastSeen: now};
+  if (coverSwipe && (now - coverSwipe.lastSeen > 170 || now - coverSwipe.started > 1100 ||
+      x - coverSwipe.leftmost > .06 || Math.abs(y - coverSwipe.y) > .18)) {
+    coverSwipe = null;
+  }
+  if (!coverSwipe) {
+    if (x >= .68) coverSwipe = {x, y, leftmost: x, started: now, lastSeen: now};
     return false;
   }
   coverSwipe.lastSeen = now;
-  return coverSwipe.x - x >= Math.max(28, bounds.width * .18) &&
-    coverSwipe.x - x > Math.abs(y - coverSwipe.y);
+  coverSwipe.leftmost = Math.min(coverSwipe.leftmost, x);
+  return x <= .35 && coverSwipe.x - x >= .4 && now - coverSwipe.started >= 180;
 }
 
 // A lateral prepara o sentido; a chegada ao centro confirma uma única ação.
@@ -184,7 +185,7 @@ function processHands(result, now) {
   cursor.style.top = y + 'px';
   if (coverClosed) {
     dwellAt(x, y, pointing, now);
-    if (coverClosed && detectCoverSwipe(palm, now)) {
+    if (coverClosed && detectCoverSwipe(palm, open, now)) {
       lastGesture = now;
       openCover();
     }
