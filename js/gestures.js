@@ -55,22 +55,45 @@ function trackBookPull(hand, open, closed, now) {
       fistStart = null;
       return;
     }
-    Object.assign(gesture, {closedAt: now, width, length});
+    Object.assign(gesture, {closedAt: now, stableSince: now, palm, width, length});
   }
-  if (now - gesture.closedAt > 2200) {
+  if (now - gesture.closedAt > 3000) {
     fistStart = null;
     hint(shelfOpenHint);
     return;
   }
   gesture.lastSeen = now;
+  if (!gesture.armed) {
+    if (target?.dataset.book !== gesture.id) {
+      fistStart = null;
+      return;
+    }
+    hint('Mantém a mão fechada e quieta sobre a lombada.');
+    if (!width || !length || distance(palm, gesture.palm) > .025 ||
+        Math.abs(width - gesture.width) > gesture.width * .08 ||
+        Math.abs(length - gesture.length) > gesture.length * .08) {
+      Object.assign(gesture, {stableSince: now, palm, width, length});
+    }
+    if (now - gesture.stableSince < 280) return;
+    Object.assign(gesture, {armed: true, palm, width, length});
+  }
   hint('Mantém a mão fechada e puxa-a para junto do corpo.');
   // Ao afastar-se da câmara, a palma diminui nas duas dimensões da imagem.
-  if (width > gesture.width * .80 || length > gesture.length * .80) {
+  const widthRatio = width / gesture.width;
+  const lengthRatio = length / gesture.length;
+  if (distance(palm, gesture.palm) > .10 || Math.abs(widthRatio - lengthRatio) > .12) {
+    fistStart = null;
+    hint(shelfOpenHint);
+    return;
+  }
+  const size = Math.max(widthRatio, lengthRatio);
+  if (size > .76 && size <= .95) gesture.sawRetreat = true;
+  if (size > .76 || !gesture.sawRetreat) {
     gesture.pulledAt = null;
     return;
   }
   gesture.pulledAt ??= now;
-  if (now - gesture.closedAt >= 180 && now - gesture.pulledAt >= 120) {
+  if (now - gesture.pulledAt >= 180) {
     fistStart = null;
     lastGesture = now;
     openBook(gesture.id);
@@ -169,7 +192,10 @@ function processHands(result, now) {
   if ((handedness?.score ?? 1) >= .7 && ['Left', 'Right'].includes(handedness?.categoryName)) {
     $('#instruction').dataset.side = handedness.categoryName === 'Left' ? 'right' : 'left';
   }
-  if (trackedWrist && previous !== hand) photoMotionSamples.delete('hand');
+  if (trackedWrist && previous !== hand) {
+    photoMotionSamples.delete('hand');
+    fistStart = null;
+  }
   trackPhotoMotion('hand', [hand[0], hand[5], hand[9], hand[17]], now);
   const worldHand = result.worldLandmarks?.[handIndex] || null;
   drawHandFeedback(hands,hand);
