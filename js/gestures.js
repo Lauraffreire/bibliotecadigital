@@ -15,36 +15,66 @@ function smoothHandCursor(previous, raw, elapsed = 1000 / 60) {
   };
 }
 
-let coverSwipe = null;
-
 function resetNavigation() {
   navigationGesture = null;
-  coverSwipe = null;
 }
 
-function detectCoverSwipe(palm, open, now) {
-  const bounds = coverSlotBounds();
-  const x = ((1 - palm.x) * innerWidth - bounds.left) / bounds.width;
-  const y = (palm.y * innerHeight - bounds.top) / bounds.height;
-  if (!open || !bounds.width || !bounds.height || now - lastGesture < 300 ||
-      x < 0 || x > 1 || y < 0 || y > 1) {
-    coverSwipe = null;
-    return false;
+function trackBookPull(hand, open, closed, now) {
+  if (fistStart && now - fistStart.lastSeen > 350) fistStart = null;
+  const palm = hand[9];
+  const target = shelfBookAt((1 - palm.x) * innerWidth, palm.y * innerHeight);
+  if (open) {
+    if (!target) {
+      fistStart = null;
+      return;
+    }
+    const id = target.dataset.book;
+    selectBook(id);
+    if (fistStart?.id !== id || fistStart.closedAt !== undefined) {
+      fistStart = {id, started: now};
+    }
+    fistStart.lastSeen = now;
+    hint(shelfOpenHint);
+    if (now - fistStart.started >= 200) {
+      fistStart.ready = true;
+      hint('Fecha a mão sobre o livro.');
+    }
+    return;
   }
-  if (coverSwipe && (now - coverSwipe.lastSeen > 250 || now - coverSwipe.started > 1300 ||
-      x - coverSwipe.leftmost > .09 || Math.abs(y - coverSwipe.y) > .23)) {
-    coverSwipe = null;
+  if (!fistStart?.ready) return;
+  if (!closed) {
+    if (fistStart.closedAt !== undefined || target?.dataset.book !== fistStart.id) fistStart = null;
+    return;
   }
-  if (!coverSwipe) {
-    if (x >= .55) coverSwipe = {x, y, leftmost: x, started: now, lastSeen: now};
-    return false;
+
+  const width = distance(hand[5], hand[17]);
+  const length = distance(hand[0], palm);
+  const gesture = fistStart;
+  if (gesture.closedAt === undefined) {
+    if (target?.dataset.book !== gesture.id) {
+      fistStart = null;
+      return;
+    }
+    Object.assign(gesture, {closedAt: now, width, length});
   }
-  coverSwipe.lastSeen = now;
-  coverSwipe.leftmost = Math.min(coverSwipe.leftmost, x);
-  const travel = coverSwipe.x - x;
-  if (travel >= .10 && travel < .30) coverSwipe.crossedMiddle = true;
-  return coverSwipe.crossedMiddle && x <= .48 && travel >= .30 &&
-    now - coverSwipe.started >= 90;
+  if (now - gesture.closedAt > 2200) {
+    fistStart = null;
+    hint(shelfOpenHint);
+    return;
+  }
+  gesture.lastSeen = now;
+  hint('Mantém a mão fechada e puxa-a para junto do corpo.');
+  // Ao afastar-se da câmara, a palma diminui nas duas dimensões da imagem.
+  if (width > gesture.width * .80 || length > gesture.length * .80) {
+    gesture.pulledAt = null;
+    return;
+  }
+  gesture.pulledAt ??= now;
+  if (now - gesture.closedAt >= 180 && now - gesture.pulledAt >= 120) {
+    fistStart = null;
+    lastGesture = now;
+    openBook(gesture.id);
+  }
 }
 
 // A lateral prepara o sentido; a chegada ao centro confirma uma única ação.
@@ -124,9 +154,9 @@ function processHands(result, now) {
     resetDwell();
     if (gesturePhoto) closePhoto();
     if (now - lastHandSeen > 1500) hint(currentBook ?
-      (coverClosed ? 'Volta a enquadrar a mão para abrir a capa.' :
+      (coverClosed ? 'A abrir o livro…' :
         'Volta a enquadrar a mão para continuar. O livro permanece aberto.') :
-      'Enquadra a mão para explorar a estante.');
+      shelfOpenHint);
     return;
   }
   // A maior palma é uma aproximação à mão mais próxima de uma câmara RGB.
@@ -170,15 +200,15 @@ function processHands(result, now) {
   const open = extended.every(Boolean),
     closed = extended.every(value => !value) && !thumbOpen;
   const navigating = open;
-  hint(coverClosed ? coverGestureHint : closed ? (currentBook ?
+  hint(coverClosed ? 'A abrir o livro…' : closed ? (currentBook ?
     'Abre a mão para folhear: direita → centro avança; esquerda → centro recua. Aponta para selecionar os botões.' :
-    'Fecho reconhecido. Puxa a mão para o corpo para abrir o livro.') : pointing ?
+    shelfOpenHint) : pointing ?
     'Indicador reconhecido. Mantém o cursor sobre um botão.' : open ?
     navigationHint() :
     'Mão detetada. Abre a palma ou estende apenas o indicador.');
   smoothedCursor = smoothHandCursor(smoothedCursor, {
-    x: 1 - hand[open ? 9 : 8].x,
-    y: hand[open ? 9 : 8].y
+    x: 1 - hand[open || closed ? 9 : 8].x,
+    y: hand[open || closed ? 9 : 8].y
   }, elapsed);
   const cursor = $('#hand-cursor'),
     x = smoothedCursor.x * innerWidth,
@@ -188,10 +218,6 @@ function processHands(result, now) {
   cursor.style.top = y + 'px';
   if (coverClosed) {
     dwellAt(x, y, pointing, now);
-    if (coverClosed && detectCoverSwipe(palm, open, now)) {
-      lastGesture = now;
-      openCover();
-    }
     return;
   }
   const spread = distance(hand[4], hand[8]) / scale;
@@ -226,28 +252,7 @@ function processHands(result, now) {
       hint((direction > 0 ? 'Avançar. ' : 'Recuar. ') + 'Leva a mão à lateral e volta ao centro para repetir.');
     } else hint(navigationHint());
   } else resetNavigation();
-  if (!currentBook) {
-    if (!closed) {
-      const target = shelfBookAt((1 - palm.x) * innerWidth);
-      if (target) selectBook(target.dataset.book);
-    }
-    if (!navigating && closed && selectedId) {
-      if (!fistStart || now - fistStart.time >= 2500) fistStart = {
-        area: palmArea(hand),
-        time: now,
-        id: selectedId
-      };
-      if (now - fistStart.time > 180 && palmArea(hand) < fistStart.area *
-        .78) {
-        openBook(fistStart.id);
-        lastGesture = now;
-        fistStart = null;
-      } else hint('Mantém os dedos fechados e puxa a mão na tua direção.');
-    } else {
-      fistStart = null;
-      if (!navigating && !pointing) hint(navigationHint() + ' Fecha os dedos e puxa para abrir um livro.');
-    }
-  }
+  if (!currentBook) trackBookPull(hand, open, closed, now);
 }
 
 function resetDwell() {

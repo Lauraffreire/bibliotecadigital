@@ -101,12 +101,14 @@ function shelfEdgeDirection(x, y) {
   return 0;
 }
 
-function shelfBookAt(screenX) {
+function shelfBookAt(screenX, screenY) {
   const bounds = $('#shelf').getBoundingClientRect();
-  if (screenX < bounds.left || screenX > bounds.right) return null;
+  if (screenX < bounds.left || screenX > bounds.right ||
+      screenY < bounds.top || screenY > bounds.bottom) return null;
   return [...$('#shelf').querySelectorAll('[data-book]')].find(button => {
     const rect = button.getBoundingClientRect();
-    return screenX >= rect.left && screenX <= rect.right;
+    return screenX >= rect.left && screenX <= rect.right &&
+      screenY >= rect.top && screenY <= rect.bottom;
   });
 }
 
