@@ -61,7 +61,8 @@ window.PoyObjects = (() => {
     const preset=find(item.objectStyle) || (findShape(item.shape) ? {type:'shape'} : null);
     if(!preset) return '';
     const uri=encodeURIComponent(svg(item)).replace(/'/g,'%27');
-    return `background:transparent url('data:image/svg+xml,${uri}') center/${preset.type==='clip'?'contain':'100% 100%'} no-repeat!important;box-shadow:none!important;border:0!important;clip-path:none!important;border-radius:0!important;opacity:1!important;${preset.type==='postit'?'padding:1.2em .7em .7em!important;color:#3f3c33!important;':''}`;
+    const textColor = /^#[a-f0-9]{6}$/i.test(item.textColor) ? item.textColor : '#3f3c33';
+    return `background:transparent url('data:image/svg+xml,${uri}') center/${preset.type==='clip'?'contain':'100% 100%'} no-repeat!important;box-shadow:none!important;border:0!important;clip-path:none!important;border-radius:0!important;opacity:1!important;${preset.type==='postit'?`padding:1.2em .7em .7em!important;color:${textColor}!important;`:''}`;
   }
   const legacySpineFormats = ['plain', 'classic', 'label', 'bands', 'stars', 'oval', 'split'];
   const spinePresets = [

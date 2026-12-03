@@ -177,12 +177,13 @@ function designHTML(design) {
   return '<div class="sheet pattern-' + pattern + '" style="background-color:' + color(design?.background) +
     '">' + (design?.elements || []).map(item => {
       if (!['text', 'rectangle', 'ellipse', 'postit', 'sticker', 'tape', 'clip', 'photo', 'stroke']
-        .includes(item.type)) return '';
+          .includes(item.type)) return '';
+      const ink = item.type === 'postit' ? (item.textColor || '#4e4634') : item.color;
       const style = (window.PoyObjects?.style(item) || '') + 'left:' + number(item.x, 0, 600) / 6 + '%;top:' + number(item.y, 0, 840) / 8.4 +
         '%;width:' + number(item.width, 1, 600, 180) / 6 + '%;height:' + number(item.height, 1, 840, 180) /
         8.4 + '%;transform:rotate(' + number(item.rotation, -180, 180) + 'deg);font-size:' + number(item
           .fontSize, 1, 160, 24) / 6 + 'cqw;font-family:var(--sans);text-align:' + (['left', 'center', 'right'].includes(item.align) ?
-          item.align : 'left') + ';font-weight:' + (item.bold ? 700 : 400) + ';color:' + color(item.color) +
+          item.align : 'left') + ';font-weight:' + (item.bold ? 700 : 400) + ';color:' + color(ink) +
         ';background:' + (item.type === 'text' || ['clip', 'sticker', 'stroke', 'photo'].includes(item
           .type) ? 'transparent' : color(item.color)) + ';border-radius:' + (item.type === 'ellipse' ?
           '50%' : '0') + ';';
