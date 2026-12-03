@@ -85,6 +85,7 @@
     for (const tip of [8,12,16,20]) closed[tip] = {x:.52,y:.8,z:0};
     closed[4] = {x:.6,y:.72,z:0};
     const time = performance.now() + 2000;
+    processHands({landmarks:[closed]}, time - 2600);
     processHands({landmarks:[closed]}, time);
     processHands({landmarks:[closed.map(p => ({...p,x:.5+(p.x-.5)*.7,y:.7+(p.y-.7)*.7}))]}, time + 250);
     const coverPreview = document.querySelector('#cover-preview');
@@ -123,7 +124,7 @@
     assert(!coverPreview.hidden, 'Fechar a mão durante o deslize cancela o gesto');
     swipe(2600, [.85, .85, .85, .25]);
     assert(!coverPreview.hidden, 'Um salto de deteção sem passar pelo centro não abre a capa');
-    swipe(3000, [.85, .66, .48, .25]);
+    swipe(3000, [.62, .46, .28]);
     assert(spreadIndex === 0 && coverPreview.hidden && !document.querySelector('#spread').hidden &&
       !document.querySelector('#next').disabled, 'O deslize com a mão aberta sobre a capa abre a primeira dupla');
     const firstSpread = document.querySelector('#spread');

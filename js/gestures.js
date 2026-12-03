@@ -31,19 +31,20 @@ function detectCoverSwipe(palm, open, now) {
     coverSwipe = null;
     return false;
   }
-  if (coverSwipe && (now - coverSwipe.lastSeen > 170 || now - coverSwipe.started > 1100 ||
-      x - coverSwipe.leftmost > .06 || Math.abs(y - coverSwipe.y) > .18)) {
+  if (coverSwipe && (now - coverSwipe.lastSeen > 250 || now - coverSwipe.started > 1300 ||
+      x - coverSwipe.leftmost > .09 || Math.abs(y - coverSwipe.y) > .23)) {
     coverSwipe = null;
   }
   if (!coverSwipe) {
-    if (x >= .68) coverSwipe = {x, y, leftmost: x, started: now, lastSeen: now};
+    if (x >= .55) coverSwipe = {x, y, leftmost: x, started: now, lastSeen: now};
     return false;
   }
   coverSwipe.lastSeen = now;
   coverSwipe.leftmost = Math.min(coverSwipe.leftmost, x);
-  if (x > .35 && x < .65) coverSwipe.crossedCenter = true;
-  return coverSwipe.crossedCenter && x <= .35 && coverSwipe.x - x >= .4 &&
-    now - coverSwipe.started >= 180;
+  const travel = coverSwipe.x - x;
+  if (travel >= .10 && travel < .30) coverSwipe.crossedMiddle = true;
+  return coverSwipe.crossedMiddle && x <= .48 && travel >= .30 &&
+    now - coverSwipe.started >= 90;
 }
 
 // A lateral prepara o sentido; a chegada ao centro confirma uma única ação.
@@ -231,12 +232,12 @@ function processHands(result, now) {
       if (target) selectBook(target.dataset.book);
     }
     if (!navigating && closed && selectedId) {
-      if (!fistStart) fistStart = {
+      if (!fistStart || now - fistStart.time >= 2500) fistStart = {
         area: palmArea(hand),
         time: now,
         id: selectedId
       };
-      if (now - fistStart.time > 180 && now - fistStart.time < 2500 && palmArea(hand) < fistStart.area *
+      if (now - fistStart.time > 180 && palmArea(hand) < fistStart.area *
         .78) {
         openBook(fistStart.id);
         lastGesture = now;
