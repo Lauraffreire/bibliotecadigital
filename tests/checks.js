@@ -83,11 +83,12 @@
     assert(document.querySelector('.spine.selected'), 'Destacar livro selecionado');
     const closed = hand();
     for (const tip of [8,12,16,20]) closed[tip] = {x:.52,y:.8,z:0};
-    closed[4] = {x:.6,y:.72,z:0};
     const time = performance.now() + 2000;
     processHands({landmarks:[closed]}, time - 2600);
     processHands({landmarks:[closed]}, time);
-    processHands({landmarks:[closed.map(p => ({...p,x:.5+(p.x-.5)*.7,y:.7+(p.y-.7)*.7}))]}, time + 250);
+    processHands({landmarks:[closed.map(p => ({...p,x:.5+(p.x-.5)*.7}))]}, time + 200);
+    assert(!currentBook, 'Uma redução só na largura da mão mantém o livro na estante');
+    processHands({landmarks:[closed.map(p => ({...p,x:.5+(p.x-.5)*.86,y:.7+(p.y-.7)*.86}))]}, time + 280);
     const coverPreview = document.querySelector('#cover-preview');
     assert(!document.querySelector('#book-contribution').hidden &&
       document.querySelector('#book-code').textContent === testBook.code &&
@@ -95,7 +96,7 @@
       'Mostrar o código do livro e o acesso ao formulário de contribuição');
     assert(currentBook?.id === testBook.id && !coverPreview.hidden &&
       coverPreview.textContent.includes('Capa de teste') && document.querySelector('#spread').hidden,
-      'Puxar o livro mostra a capa fechada');
+      'Puxar com o polegar visível mostra a capa fechada');
     if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       assert(coverPreview.getAnimations({subtree: true}).length > 0, 'O livro sai da estante e roda para mostrar a capa');
     }

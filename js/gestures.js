@@ -168,7 +168,7 @@ function processHands(result, now) {
   const thumbOpen = fingerDistance(4,17) > fingerDistance(3,17)*1.15;
   const pointing = extended[0] && !extended[1] && !extended[2] && !extended[3];
   const open = extended.every(Boolean),
-    closed = extended.every(value => !value) && !thumbOpen;
+    closed = extended.every(value => !value);
   const navigating = open;
   hint(coverClosed ? coverGestureHint : closed ? (currentBook ?
     'Abre a mão para folhear: direita → centro avança; esquerda → centro recua. Aponta para selecionar os botões.' :
@@ -176,10 +176,8 @@ function processHands(result, now) {
     'Indicador reconhecido. Mantém o cursor sobre um botão.' : open ?
     navigationHint() :
     'Mão detetada. Abre a palma ou estende apenas o indicador.');
-  smoothedCursor = smoothHandCursor(smoothedCursor, {
-    x: 1 - hand[open ? 9 : 8].x,
-    y: hand[open ? 9 : 8].y
-  }, elapsed);
+  const cursorPoint = open || closed ? palm : hand[8];
+  smoothedCursor = smoothHandCursor(smoothedCursor, {x: 1 - cursorPoint.x, y: cursorPoint.y}, elapsed);
   const cursor = $('#hand-cursor'),
     x = smoothedCursor.x * innerWidth,
     y = smoothedCursor.y * innerHeight;
@@ -229,16 +227,24 @@ function processHands(result, now) {
   if (!currentBook) {
     if (!closed) {
       const target = shelfBookAt((1 - palm.x) * innerWidth);
-      if (target) selectBook(target.dataset.book);
+      if (target) {
+        selectBook(target.dataset.book);
+        if (open && !navigationGesture?.armed) hint('Fecha a mão e puxa-a para junto do corpo para tirar o livro.');
+      }
     }
-    if (!navigating && closed && selectedId) {
+    if (closed && selectedId) {
+      const palmWidth = distance(hand[5], hand[17]);
+      const palmLength = distance(hand[0], palm);
       if (!fistStart || now - fistStart.time >= 2500) fistStart = {
-        area: palmArea(hand),
+        width: palmWidth,
+        length: palmLength,
         time: now,
         id: selectedId
       };
-      if (now - fistStart.time > 180 && palmArea(hand) < fistStart.area *
-        .78) {
+      // O recuo reduz ambas as dimensões. Virar a mão costuma reduzir só uma.
+      if (now - fistStart.time > 180 && palmWidth < fistStart.width * .92 &&
+          palmLength < fistStart.length * .92 &&
+          palmWidth * palmLength < fistStart.width * fistStart.length * .78) {
         openBook(fistStart.id);
         lastGesture = now;
         fistStart = null;
