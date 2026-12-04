@@ -372,6 +372,7 @@ body.installation-site {
   padding: .1em .35em;
   color: #680e0e;
   background: #f4e6cc;
+  font-family: var(--sans);
   font-weight: 700;
   user-select: all;
 }
