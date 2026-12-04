@@ -16,6 +16,8 @@ window.PoyObjects = (() => {
   ].map(([id,label,type,color,width,height])=>({id,label,type,color,width,height}));
   const find = id => presets.find(item=>item.id===id);
   const shapes = [
+    {id:'rectangle',label:'Retângulo',path:'M6 6H94V94H6Z'},
+    {id:'ellipse',label:'Elipse',path:'M50 4a46 46 0 1 1 0 92a46 46 0 1 1 0-92Z'},
     {id:'star',label:'Estrela',path:'M50 4L61 36 96 37 68 58 78 92 50 72 22 92 32 58 4 37 39 36Z'},
     {id:'sparkle',label:'Estrela de quatro pontas',path:'M50 2Q57 42 98 50Q57 58 50 98Q42 58 2 50Q42 42 50 2Z'},
     {id:'heart',label:'Coração',path:'M50 92C38 80 5 59 5 31C5 3 38 1 50 23C62 1 95 3 95 31C95 59 62 80 50 92Z'},
@@ -27,10 +29,15 @@ window.PoyObjects = (() => {
   const findShape = id => shapes.find(shape=>shape.id===id);
 
   function svg(item) {
-    const shape=findShape(item.shape);
+    const shape=findShape(item.shape || item.type);
     if(shape) {
-      const fill=/^#[a-f0-9]{6}$/i.test(item.color)?item.color:'#b7c6bd';
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${shape.path}" fill="${fill}"/></svg>`;
+      const color = /^#[a-f0-9]{6}$/i.test(item.color) ? item.color : '#b7c6bd';
+      const outlined = item.filled === false;
+      const paint = outlined
+        ? `fill="none" stroke="${color}" stroke-width="8" stroke-linejoin="round"`
+        : `fill="${color}"`;
+      const box = outlined ? '-4 -4 108 108' : '0 0 100 100';
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" preserveAspectRatio="none"><path d="${shape.path}" ${paint}/></svg>`;
     }
     const preset=find(item.objectStyle);
     if(!preset) return '';
@@ -58,7 +65,8 @@ window.PoyObjects = (() => {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" preserveAspectRatio="${preset.type==='clip'?'xMidYMid meet':'none'}">${body}</svg>`;
   }
   function style(item) {
-    const preset=find(item.objectStyle) || (findShape(item.shape) ? {type:'shape'} : null);
+    const shape = findShape(item.shape) || (item.filled === false && findShape(item.type));
+    const preset = shape ? {type:'shape'} : find(item.objectStyle);
     if(!preset) return '';
     const uri=encodeURIComponent(svg(item)).replace(/'/g,'%27');
     const textColor = /^#[a-f0-9]{6}$/i.test(item.textColor) ? item.textColor : '#3f3c33';
