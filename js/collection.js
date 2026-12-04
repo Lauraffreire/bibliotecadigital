@@ -17,6 +17,8 @@ async function loadBooks() {
   if (snapshot === storageSnapshot) return;
   storageSnapshot = snapshot;
   books = source.filter(book => book && book.visibility === 'public' && typeof book.id === 'string');
+  const exampleIndex = books.findIndex(book => book.id === 'poy-exemplo-ines');
+  if (exampleIndex > 0) books.unshift(...books.splice(exampleIndex, 1));
   if (!books.length) $('#collection-status').textContent = 'A estante aguarda os primeiros livros públicos.';
   if (currentBook) {
     const updated = books.find(book => book.id === currentBook.id);
