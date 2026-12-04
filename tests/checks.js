@@ -239,10 +239,15 @@
     ]}, gestureStart + 3000);
     assert(trackedWrist.x === big[0].x, 'Maior palma recebe o controlo entre várias mãos');
     const instruction = document.querySelector('#instruction');
-    assert(instruction.dataset.side === 'left' && instruction.getBoundingClientRect().left <= 5,
+    const footerStyle = getComputedStyle(instruction.parentElement);
+    const leftInset = parseFloat(footerStyle.paddingLeft);
+    const rightInset = parseFloat(footerStyle.paddingRight);
+    assert(instruction.dataset.side === 'left' && leftInset >= 12 &&
+      Math.abs(instruction.getBoundingClientRect().left - leftInset) <= 1,
       'A mão direita de comando coloca as instruções no canto inferior esquerdo');
     processHands({landmarks: [big], handedness: [[{categoryName: 'Left', score: .99}]]}, gestureStart + 3100);
-    assert(instruction.dataset.side === 'right' && innerWidth - instruction.getBoundingClientRect().right <= 5,
+    assert(instruction.dataset.side === 'right' && rightInset >= 12 &&
+      Math.abs(innerWidth - instruction.getBoundingClientRect().right - rightInset) <= 1,
       'A mão esquerda de comando coloca as instruções no canto inferior direito');
     hint('Mantém a mão aberta e move-a ao longo da estante para continuares a explorar os livros. '.repeat(3).trim());
     assert(getComputedStyle(instruction).whiteSpace === 'nowrap' && instruction.scrollWidth <= instruction.clientWidth &&

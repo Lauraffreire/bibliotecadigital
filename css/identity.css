@@ -120,6 +120,7 @@ body.installation-site .shelf-slide {
 
 .installation-site #instruction {
   max-width: 100%;
+  font-size: clamp(14px, 1.4vw, 19px);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -315,7 +316,8 @@ body.installation-site {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 3px;
-  padding: 10px 4px 2px;
+  padding: 10px 0 2px;
+  padding-inline: clamp(12px, 1.5vw, 24px);
   text-align: center;
 }
 
