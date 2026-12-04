@@ -246,7 +246,7 @@ body.installation-site {
   height: auto;
   aspect-ratio: 1 / 4.65;
   transform: none;
-  border-radius: var(--spine-radius, 0);
+  border-radius: 0;
   padding: 0;
   box-shadow: none;
 }

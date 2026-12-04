@@ -98,18 +98,11 @@ window.PoyObjects = (() => {
     '94% 0, 100% 2.4%, 98% 31%, 100% 73%, 99% 97.5%, 93% 100%, 7% 98.2%, 2% 95.8%, 0 65%, 2% 29%, 1% 3%, 5% 1.4%',
     '92% 0, 100% 2.7%, 98% 42%, 99% 70%, 96% 97%, 90% 100%, 8% 98.1%, 2% 96.1%, 0 56%, 1% 3%, 5% 1.5%',
     '93% 0, 100% 2.5%, 98% 25%, 99% 57%, 100% 96.6%, 94% 100%, 6% 98.5%, 1% 96.3%, 3% 61%, 0 35%, 1% 3%, 5% 1.5%',
-    '93% 0, 100% 2.7%, 99% 24%, 100% 56%, 98% 97%, 92% 100%, 1% 98.2%, 2% 73%, 0 47%, 1% 1.5%'
+    '93% 0, 100% 2.7%, 99% 24%, 100% 56%, 98% 97%, 92% 100%, 1% 98.2%, 2% 73%, 0 47%, 1% 1.5%',
+    '5% 0, 94% 1%, 100% 4%, 98% 37%, 99% 77%, 96% 98%, 87% 100%, 6% 99%, 0 96%, 2% 55%, 1% 3%',
+    '9% 1.5%, 95% 0, 99% 2%, 100% 41%, 98% 69%, 100% 96%, 94% 99%, 8% 100%, 2% 97%, 0 60%, 2% 19%, 1% 4%'
   ];
-  const spineContour = (format, index = 0) => {
-    const model = {
-      'site-double-ends': 0,
-      'site-low-band': 1,
-      'site-high-band': 1,
-      'site-bottom-lines': 2,
-      'site-top-lines': 3
-    }[format];
-    return 'polygon(' + (spineContours[model ?? index % spineContours.length] || spineContours[0]) + ')';
-  };
+  const spineContour = index => 'polygon(' + spineContours[index % spineContours.length] + ')';
   function spineArt(value, color='#ffffff') {
     const format=spineFormat(value), ink=/^#[a-f0-9]{6}$/i.test(color)?color:'#ffffff';
     const line=(path,width=1.5)=>`<path d="${path}" fill="none" stroke="${ink}" stroke-width="${width}"/>`;

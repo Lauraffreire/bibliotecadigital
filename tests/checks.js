@@ -55,13 +55,15 @@
     renderShelf();
     const lean = shelf.querySelector('[data-book="leaning-test"]');
     const support = shelf.querySelector('[data-book="support-test"]');
+    assert(new Set([...shelf.querySelectorAll('[data-book]')].map(spine => spine.style.clipPath)).size === 3,
+      'Cada lombada na estante tem um contorno recortado diferente');
     assert(getComputedStyle(lean).transform !== 'none' && getComputedStyle(support).transform === 'none' &&
       Math.abs(lean.getBoundingClientRect().right - support.getBoundingClientRect().left) < 2,
       'A lombada inclinada encosta à lombada seguinte');
     books.splice(1);
     renderShelf();
     books[0].spine = {format: 'terra-lines', background: '#345678', patternColor: '#fedcba', fontSize: 5.5,
-      corners: 'straight'};
+      corners: 'rounded'};
     renderShelf();
     const customSpine = document.querySelector('.spine-preset');
     const spineBounds = customSpine.getBoundingClientRect();
@@ -74,7 +76,8 @@
       'Usar as cores personalizadas com o detalhe escolhido');
     assert(getComputedStyle(customSpine.querySelector('span')).fontSize === '5.5px',
       'Respeitar o tamanho guardado nas letras da lombada');
-    assert(getComputedStyle(customSpine).borderTopLeftRadius === '0px', 'A estante respeita as bordas guardadas');
+    assert(getComputedStyle(customSpine).borderTopLeftRadius === '0px' && customSpine.style.clipPath.startsWith('polygon('),
+      'A estante usa bordas recortadas mesmo em livros guardados com bordas arredondadas');
     assert(testOptions.hand.numHands === 4 && testOptions.hand.minHandDetectionConfidence === .65 && testOptions.hand.minTrackingConfidence === .6, 'Configuração de deteção das mãos preservada');
     assert(testOptions.pose.numPoses === 2 && testOptions.media.audio === false, 'Deteção de presença sem captura de áudio');
     assert(DWELL_MS === 1300 && ABSENCE_MS === 60000, 'Tempos de seleção e ausência preservados');
