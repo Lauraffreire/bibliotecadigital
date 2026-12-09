@@ -152,6 +152,7 @@ body.installation-site .shelf-slide {
 body.installation-site .shelf-slide {
   width: var(--arrow-size);
   height: var(--arrow-size);
+  color: #fff;
 }
 
 body.installation-site .shelf-slide[hidden] { display: none; }
