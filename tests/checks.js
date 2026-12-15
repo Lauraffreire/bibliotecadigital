@@ -34,6 +34,30 @@
     }
     assert(document.querySelectorAll('[data-book]').length === 1 &&
       document.querySelector('[data-book]').dataset.book === testBook.id, 'Apresentar apenas os livros públicos');
+    const savedBooks = books;
+    books = [
+      {...testBook, id: 'other', name: 'Outra pessoa', discovery: {age: '21', likes: 'Cinema'}},
+      {...testBook, discovery: {age: '24', likes: 'Cinema, Artes', traits: 'Curiosa'},
+        memories: [{text: 'Guardei uma carta na gaveta.'}]}
+    ];
+    const select = label => {
+      const button = [...document.querySelectorAll('#discovery button')].find(b => b.firstChild.textContent === label);
+      if (!button || button.disabled) throw Error('Opção indisponível: ' + label);
+      button.click();
+    };
+    document.querySelector('#discover').click();
+    assert(document.querySelectorAll('#discovery .options button').length === 3, 'Três modos de descoberta');
+    ['Questionário','Cinema','Artes','Continuar','Curiosa','Continuar','2','1','Ver resultado'].forEach(select);
+    assert(document.querySelector('#discovery-title').textContent === testBook.name, 'Combinar gostos, personalidade e idade');
+    select('Estante');
+    document.querySelector('#discover').click();
+    select('Pelos objetos');
+    select('Carta');
+    assert(document.querySelector('#discovery').textContent.includes('na gaveta'), 'Mostrar excerto do objeto');
+    select('Ler a história');
+    assert(currentBook.id === testBook.id && spreadIndex === 1 && !coverClosed, 'Abrir na página do objeto');
+    returnToShelf();
+    books = savedBooks;
     const logo = document.querySelector('.installation-title');
     const invitation = document.querySelector('footer .website-invitation');
     const shelf = document.querySelector('#shelf');

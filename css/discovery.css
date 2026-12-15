@@ -42,3 +42,17 @@
 #discovery :is(video, img) { max-width: 80vw; height: 36vh; object-fit: contain; border-radius: 16px; }
 #discovery video { transform: scaleX(-1); }
 #discovery p { margin: 0; max-width: 90vw; }
+#discovery .quiz, #discovery .routes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#discovery .routes button { min-height: 22vh; }
+#discovery .routes small { margin-top: 1em; line-height: 1.4; }
+#discovery .options > :only-child { grid-column: 1 / -1; }
+#discovery [aria-pressed=true] { background: #570900; color: white; }
+#discovery [aria-pressed=true]::before { content: '✓ '; }
+#discovery button:disabled { opacity: .4; }
+#discovery p { width: min(90vw, 42em); line-height: 1.4; }
+@media (max-aspect-ratio: 4/5) {
+  #discovery .routes { grid-template-columns: 1fr; }
+  #discovery .routes button { min-height: 14vh; }
+  #discovery .quiz { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #discovery button { padding: .5em; }
+}
