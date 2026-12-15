@@ -82,6 +82,22 @@
   right: var(--corner-right);
 }
 #discovery:has(.routes) h2 { font-size: min(4.5vmin, 56px); }
+#discovery:has(.routes) nav > button.discovery-back {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 4vw, 72px);
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  font-size: 0;
+  background: transparent;
+  color: var(--cream);
+}
+#discovery .discovery-back::before { width: 86%; }
+#discovery:has(.routes) nav > button.discovery-back:is(:hover,.pointing,:focus-visible) {
+  color: white;
+  transform: translateX(-4px);
+}
 #discovery .routes {
   width: min(94vw, 165dvh);
   grid-template-columns: 1fr 1fr;
@@ -158,19 +174,20 @@
   #discovery .routes { width: 98vw; gap: 5vh 1vw; }
   #discovery .routes > button:nth-child(n) { width: 98%; height: 12vw; }
 }
+#discovery .gallery {
+  --sand: #e6b987;
+  --ground: var(--green);
+  row-gap: 2vh;
+}
 #discovery .gallery svg {
-  display:block;
-  width: 11vmin;
-  height: 11vmin;
-  flex-shrink: 0;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.3;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+  display: block;
+  width: min(18vmin, 16dvh);
+  height: min(18vmin, 16dvh);
+  transform: rotate(var(--angle, 0deg));
+  transition: transform .18s ease;
 }
 #discovery .quiz, #discovery .gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
-#discovery :is(.quiz,.gallery) > button {
+#discovery .quiz > button {
   min-height: 10vh;
   border-radius: 0;
   clip-path: var(--cut);
@@ -178,12 +195,24 @@
 }
 #discovery .quiz > button[aria-pressed=true] { color: var(--paper); background-color: var(--wine); }
 #discovery .quiz > button[aria-pressed=true]::after { content: ' ✓'; }
-#discovery .gallery > button { display: flex; flex-direction: column-reverse; align-items: center; gap: 1vh; padding: 2vh 0; }
-#discovery .gallery > button:nth-child(3n+2) { background-color: var(--wine); color: var(--cream); }
-#discovery .gallery > button:nth-child(3n) { background-color: var(--ink); color: var(--paper); }
-#discovery .gallery button:nth-child(3n+1) svg { transform: rotate(-6deg); }
-#discovery .gallery button:nth-child(3n) svg { transform: rotate(6deg); }
-#discovery :is(.options,nav) > button:is(:hover,.pointing,:focus-visible):enabled,
+#discovery .options.gallery > button {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 1vh;
+  padding: 1.2vh 0;
+  background: transparent;
+  color: var(--paper);
+  border-radius: 0;
+}
+#discovery .gallery button:nth-child(3n+1) { --angle: -7deg; }
+#discovery .gallery button:nth-child(3n) { --angle: 5deg; }
+#discovery .gallery button:is(:hover,.pointing,:focus-visible) svg { transform: scale(1.13); }
+@media (prefers-reduced-motion: reduce) {
+  #discovery .gallery svg { transition: none; }
+}
+#discovery :is(.options:not(.gallery),nav) > button:is(:hover,.pointing,:focus-visible):enabled,
 #discover:is(:hover,.pointing,:focus-visible) { transform: translateY(-.55vh); background-color: var(--ink); color: var(--paper); }
 #discovery .routes > button:is(:hover,.pointing,:focus-visible):enabled { transform: scale(1.045); background-color: #fff1ca; color: var(--wine); --band: var(--wine); }
 #discovery > :is(video,img) { max-width: 80vw; height: 36vh; object-fit: contain; }

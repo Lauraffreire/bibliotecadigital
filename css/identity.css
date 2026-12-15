@@ -137,7 +137,7 @@ body.installation-site .shelf-slide {
 }
 
 /* O mesmo desenho recortado dos bot?es do site. */
-.installation-site :is(#return-shelf, #previous, #next, .shelf-slide)::before {
+.installation-site :is(#return-shelf, #previous, #next, .shelf-slide, .discovery-back)::before {
   content: '';
   display: block;
   width: 70%;

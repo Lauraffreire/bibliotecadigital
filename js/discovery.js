@@ -5,31 +5,69 @@
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const tags = (book, key) => key === 'object' ? [] :
     String(book.discovery?.[key] || '').split(',').map(s => s.trim()).filter(Boolean);
+  // Recortes sobrepostos, do fundo para a frente. Cada camada usa uma cor da estante.
   const drawings = {
-    Carta: 'M6 14H58V50H6Z M6 14L32 35 58 14M6 50L24 29M58 50L40 29',
-    Relógio: 'M23 16L25 3H39L41 16M23 48L25 61H39L41 48M32 14a18 18 0 1 0 .1 0M32 21V32L41 37',
-    Livro: 'M32 17Q21 9 5 12V49Q19 46 32 54Q45 46 59 49V12Q43 9 32 17V54M12 22L24 25M40 25L52 22',
-    Fotografia: 'M10 5H54V59H10ZM16 11H48V44H16ZM16 38L27 25 37 36 42 31 48 39M38 17a3 3 0 1 0 .1 0',
-    Chave: 'M32 30A15 15 0 1 0 24 38L46 60 57 49 51 43 46 48 41 43 46 38 40 32 36 36ZM17 15a4 4 0 1 0 .1 0',
-    Chávena: 'M10 24H46V34Q46 51 28 51T10 34ZM46 27Q65 26 56 39L44 42M6 55H55M22 17Q16 12 22 6M34 17Q28 12 34 6',
-    Caixa: 'M6 19L32 7 58 19 32 31ZM6 19V45L32 58 58 45V19M32 31V58M19 13L45 25V36',
-    Caderno: 'M13 6H53V58H13ZM7 16H19M7 27H19M7 38H19M7 49H19M27 19H45M27 26H41',
-    'Máquina fotográfica': 'M5 18H20L24 11H40L44 18H59V52H5ZM32 23a12 12 0 1 0 .1 0M49 24H53',
-    Bicicleta: 'M15 31a12 12 0 1 0 .1 0M49 31a12 12 0 1 0 .1 0M15 43L24 24H43L31 43H15M31 43L21 16M16 16H26M49 43L40 11H49',
-    Guitarra: 'M37 24L52 5 59 12 40 30Q44 41 33 42C31 66 3 60 6 42Q8 33 19 31Q21 19 32 24ZM25 32a5 5 0 1 0 .1 0M14 42L22 50',
-    Disco: 'M32 5a27 27 0 1 0 .1 0M32 22a10 10 0 1 0 .1 0M32 31v2M12 32Q13 17 26 13M52 32Q51 47 38 51',
-    Cassete: 'M5 13H59V51H5ZM13 51L18 41H46L51 51M19 23a6 6 0 1 0 .1 0H45a6 6 0 1 1-.1 12H19',
-    Telefone: 'M6 23Q5 6 32 6T58 23L45 25 42 17H22L19 25ZM23 25H41L55 45V56H9V45ZM32 32a8 8 0 1 0 .1 0',
-    Mala: 'M5 18H59V52H5ZM23 18V10H41V18M16 18V52M48 18V52',
-    Boneca: 'M32 5a11 11 0 1 0 .1 0M26 27L15 48H49L38 27M26 48V59M38 48V59M9 34L25 28M55 34L39 28M28 15h1M35 15h1',
-    Brinquedo: 'M9 38V19H25V38H54V51H9ZM38 38V27H50V38M19 48a5 5 0 1 0 .1 0M44 48a5 5 0 1 0 .1 0M6 19H28M42 20Q35 13 44 8',
-    Avental: 'M24 18Q24 1 32 4Q40 4 40 18M23 17H41Q41 29 49 31L53 58H11L15 31Q23 29 23 17ZM23 36H41V46Q32 52 23 46Z',
-    Anel: 'M32 22a19 19 0 1 0 .1 0M32 22L20 11 25 5H39L44 11ZM20 11H44',
-    Colar: 'M9 7Q9 41 32 44Q55 41 55 7M32 44L25 52 32 60 39 52Z',
-    Pulseira: 'M32 10a22 22 0 1 0 .1 0M32 17a15 15 0 1 0 .1 0M28 8H36V19H28Z',
-    Lenço: 'M8 9H56L32 55ZM18 15H46L32 42ZM32 55L41 60',
-    Postal: 'M5 13H59V51H5ZM34 19V45M44 19H53V28H44ZM40 35H53M40 41H50M10 37L18 25 29 37Z',
-    Bilhete: 'M5 16H59V26a6 6 0 0 0 0 12V48H5V38a6 6 0 0 0 0-12ZM42 16V21M42 27V36M42 42V48M16 27H32M16 35H28'
+    Carta: [
+      ['cream','M3 14L60 13 61 51 4 52Z'],
+      ['sand','M3 14L32 39 60 13 33 29Z M4 52L24 30 32 38 40 30 61 51Z'],
+      ['wine','M3 14L32 34 60 13 32 39Z'],
+      ['paper','M3 14L60 13 32 34Z'],
+      ['red','M32 34C25 28 20 38 32 44C44 37 39 28 32 34Z']
+    ],
+    Relógio: [
+      ['ink','M22 2L42 3 45 21H19ZM19 44H45L42 62 22 61Z'],
+      ['sand','M32 11a21 21 0 1 0 .1 0M51 27h5v8h-5Z'],
+      ['cream','M32 14a18 18 0 1 0 .1 0'],
+      ['wine','M31 16h2v4h-2ZM31 44h2v4h-2ZM16 31h4v2h-4ZM44 31h4v2h-4ZM30 22h3v9l9 6-2 2-10-6Z'],
+      ['red','M32 29a3 3 0 1 0 .1 0']
+    ],
+    Livro: [
+      ['ink','M1 14L31 19 62 13 63 52 33 56 2 52Z'],
+      ['sand','M4 13Q18 10 32 18Q44 10 60 11V48Q44 47 32 54Q19 47 4 49Z'],
+      ['cream','M6 9Q22 8 32 16L31 51Q19 44 6 45Z'],
+      ['paper','M32 16Q44 8 58 8L57 44Q42 44 32 51Z'],
+      ['wine','M38 13L44 11V31L41 28 38 32Z'],
+      ['sand','M11 19L26 22V24L11 21ZM11 25L26 28V30L11 27ZM11 31L22 33V35L11 33Z']
+    ],
+    Fotografia: [
+      ['paper','M10 4L54 5 53 60 9 59Z'],
+      ['sand','M15 10H49V45H15Z'],
+      ['red','M39 14a5 5 0 1 0 .1 0'],
+      ['wine','M15 38L26 22 42 45H15Z'],
+      ['ink','M15 45L27 36 33 39 42 28 49 36V45Z'],
+      ['cream','M23 27L26 22 31 29 26 27 24 29Z']
+    ],
+    Chave: [
+      ['wine','M19 6a16 16 0 1 0 .1 0M22 33L48 60 61 47 55 41 50 46 46 42 51 37 46 32 41 37 30 25Z'],
+      ['sand','M19 3a16 16 0 1 0 .1 0M21 30L48 57 61 44 55 38 50 43 46 39 51 34 46 29 41 34 30 22Z'],
+      ['cream','M5 19Q7 3 24 5Q10 10 5 19ZM23 29L26 27 49 51 47 53Z'],
+      ['ground','M16 9a7 7 0 1 0 .1 0']
+    ],
+    Chávena: [
+      ['cream','M8 21H48Q48 50 29 50Q10 50 8 21ZM45 24Q66 19 58 34Q54 41 42 41L44 37Q57 35 55 29Q54 26 46 28Z'],
+      ['paper','M8 21Q8 16 28 16T48 21T28 26T8 21ZM3 50L55 49 49 54 12 55Z'],
+      ['ink','M12 21Q12 18 28 18T44 21T28 24T12 21Z'],
+      ['sand','M13 26Q19 46 31 49Q13 49 11 25Z'],
+      ['cream','M21 14C12 9 24 6 20 1C29 6 18 9 21 14ZM32 13C24 7 35 5 31 0C40 5 29 8 32 13Z']
+    ],
+    Caixa: [['sand','M4 18L32 6 60 18 32 31Z'],['cream','M4 18L32 30V59L5 46Z'],['wine','M32 30L60 18 59 46 32 59Z'],['paper','M14 14L21 11 48 23 48 35 42 38 42 26Z']],
+    Caderno: [['wine','M11 5H55V60H11Z'],['cream','M12 5H53V57H12Z'],['ink','M13 4H54V54H13Z'],['red','M20 4H23V54H20Z'],['cream','M28 15H48V26H28ZM7 12H17V15H7ZM7 23H17V26H7ZM7 34H17V37H7ZM7 45H17V48H7Z']],
+    'Máquina fotográfica': [['ink','M3 16H19L24 9H40L45 16H61V53H3Z'],['cream','M3 17H61V26H3ZM32 18a17 17 0 1 0 .1 0'],['wine','M32 21a14 14 0 1 0 .1 0'],['ink','M32 25a10 10 0 1 0 .1 0'],['paper','M28 28a3 3 0 1 0 .1 0'],['red','M50 19H57V23H50Z']],
+    Bicicleta: [['ink','M15 29a14 14 0 1 0 .1 0M49 29a14 14 0 1 0 .1 0'],['ground','M15 33a10 10 0 1 0 .1 0M49 33a10 10 0 1 0 .1 0'],['cream','M12 45L23 22H44L32 45ZM18 41H30L39 26H25Z M20 15L23 14 33 43 30 44ZM38 9H51V13H43L51 43 48 44Z'],['ink','M14 14H28V18H14Z']],
+    Guitarra: [['sand','M35 26L52 4 61 12 39 32Z'],['cream','M36 24Q50 36 34 42C30 71-7 54 7 36Q10 32 18 30Q20 14 36 24Z'],['ink','M25 30a6 6 0 1 0 .1 0M13 41L16 38 25 48 22 51ZM31 28L48 12 52 16 35 33Z']],
+    Disco: [['ink','M32 3a29 29 0 1 0 .1 0'],['red','M32 20a12 12 0 1 0 .1 0'],['cream','M32 30a2 2 0 1 0 .1 0M8 32Q8 13 28 8Q13 14 8 32ZM56 32Q56 51 36 56Q51 50 56 32Z']],
+    Cassete: [['ink','M3 12H61V53H3Z'],['cream','M7 16H57V39H7Z'],['wine','M18 22H46V34H18Z'],['ink','M19 21a7 7 0 1 0 .1 0M45 21a7 7 0 1 0 .1 0'],['sand','M19 25a3 3 0 1 0 .1 0M45 25a3 3 0 1 0 .1 0M12 53L17 43H47L52 53Z']],
+    Telefone: [['ink','M3 23Q3 6 32 6T61 23L45 25 42 17H22L19 25ZM23 25H41L55 45V56H9V45Z'],['cream','M32 30a11 11 0 1 0 .1 0'],['wine','M32 35a6 6 0 1 0 .1 0']],
+    Mala: [['ink','M21 8H43V21H39V12H25V21H21Z'],['sand','M4 17H60V53H4Z'],['wine','M13 17H18V53H13ZM46 17H51V53H46Z'],['cream','M24 28L37 25 39 35 26 38Z']],
+    Boneca: [['ink','M32 3a14 14 0 1 0 .1 0'],['sand','M32 10a10 10 0 1 0 .1 0M24 44H29V60H24ZM36 44H41V60H36ZM8 36L25 28H39L56 36 54 40 32 34 10 40Z'],['cream','M26 27L14 49H50L38 27Z'],['ink','M28 17h2v3h-2ZM35 17h2v3h-2Z']],
+    Brinquedo: [['cream','M8 38V19H25V38H55V51H8ZM38 38V27H50V38Z'],['ink','M19 45a6 6 0 1 0 .1 0M44 45a6 6 0 1 0 .1 0M5 15H28V20H5ZM12 23H21V32H12Z']],
+    Avental: [['cream','M22 18Q22 1 32 3Q42 3 42 18H39Q39 6 32 6T25 18ZM23 17H41Q41 29 49 31L53 58H11L15 31Q23 29 23 17Z'],['red','M23 36H41V46Q32 52 23 46Z']],
+    Anel: [['sand','M32 20a20 20 0 1 0 .1 0M32 25a15 15 0 1 0 .1 0'],['paper','M32 23L19 11 25 4H39L45 11Z'],['cream','M19 11H45L32 23Z']],
+    Colar: [['sand','M8 7Q8 41 32 45Q56 41 56 7H53Q53 39 32 42Q11 39 11 7Z'],['cream','M32 41L23 51 32 61 41 51Z']],
+    Pulseira: [['sand','M32 9a23 23 0 1 0 .1 0M32 17a15 15 0 1 0 .1 0'],['paper','M26 7H38V19H26Z']],
+    Lenço: [['cream','M7 9H57L32 56ZM32 55L45 60 40 52Z'],['wine','M17 15H47L32 43Z'],['red','M24 20H40L32 35Z']],
+    Postal: [['cream','M4 12H60V52H4Z'],['sand','M8 18H31V45H8Z'],['wine','M34 18H35V46H34ZM39 35H54V37H39ZM39 41H51V43H39ZM8 41L17 26 31 43H8Z'],['red','M43 17H55V29H43ZM25 20a3 3 0 1 0 .1 0']],
+    Bilhete: [['cream','M4 16H60V26a6 6 0 0 0 0 12V48H4V38a6 6 0 0 0 0-12Z'],['wine','M42 16H44V21H42ZM42 27H44V36H42ZM42 42H44V48H42ZM14 26H34V30H14ZM14 35H27V37H14Z']]
   };
   const defaults = {
     likes: ['Música', 'Fotografia', 'Culinária', 'Viagens', 'Dança', 'Livros', 'Animais', 'Natureza', 'Desporto', 'Jardinagem', 'Cinema', 'Artes'],
@@ -248,9 +286,13 @@
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('viewBox', '0 0 64 64');
       svg.setAttribute('aria-hidden', 'true');
-      const path = document.createElementNS(svg.namespaceURI, 'path');
-      path.setAttribute('d', drawings[button.textContent]);
-      svg.append(path);
+      for (const [color, shape] of drawings[button.textContent]) {
+        const path = document.createElementNS(svg.namespaceURI, 'path');
+        path.setAttribute('d', shape);
+        path.setAttribute('fill', 'var(--' + color + ')');
+        path.setAttribute('fill-rule', 'evenodd');
+        svg.append(path);
+      }
       button.append(svg);
     }
   }
@@ -298,6 +340,9 @@
     ]);
     const routes = panel.querySelector('.options');
     routes.classList.add('routes');
+    const back = panel.querySelector('nav button');
+    back.classList.add('discovery-back');
+    back.setAttribute('aria-label', 'Voltar à estante');
     for (const button of routes.children) {
       const title = button.firstChild.textContent;
       button.setAttribute('aria-label', title + '. ' + button.querySelector('small').textContent);
