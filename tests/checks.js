@@ -55,7 +55,13 @@
       document.querySelector('.face-pair img')?.src === testPhoto, 'Mostrar os dois rostos');
     window.compareBookFaces = compare;
     select('Voltar');
-    ['A minha personalidade','Cinema','Artes','Continuar','Curiosa','Criativa','Ver resultado'].forEach(select);
+    select('A minha personalidade');
+    assert(document.querySelector('#discovery-title').textContent === 'Os meus gostos', 'Título dos gostos');
+    ['Cinema','Artes','Continuar'].forEach(select);
+    assert(document.querySelector('#discovery-title').textContent === 'A minha personalidade', 'Título da personalidade');
+    ['Curiosa','Criativa','Ver resultado'].forEach(select);
+    assert(document.querySelector('.match-cover .sheet').getBoundingClientRect().width > 0 &&
+      document.querySelector('.match-result strong').textContent.includes('mais te pareces'), 'Capa e legenda no resultado');
     assert(document.querySelector('#discovery-title').textContent === testBook.name, 'Combinar gostos e personalidade sem idade');
     select('Ver mais');
     assert(document.querySelector('#discovery-title').textContent === 'Outra pessoa', 'Mostrar a afinidade seguinte');

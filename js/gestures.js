@@ -261,6 +261,7 @@ function processHands(result, now) {
 }
 
 function resetDwell() {
+  dwellTarget?.classList.remove('pointing');
   dwellTarget = null;
   dwellStart = 0;
   dwellDone = false;
@@ -275,7 +276,9 @@ function dwellAt(x, y, pointing, now) {
     return;
   }
   if (target !== dwellTarget) {
+    dwellTarget?.classList.remove('pointing');
     dwellTarget = target;
+    target.classList.add('pointing');
     dwellStart = now;
     dwellDone = false;
   }

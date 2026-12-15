@@ -107,6 +107,11 @@
     panel.hidden = false;
     panel.innerHTML = '<h2 id="discovery-title"></h2><div class="options"></div><nav></nav>';
     panel.firstChild.textContent = title;
+    const logo = document.querySelector('.installation-title .brand-wordmark')?.cloneNode(true);
+    if (logo) {
+      logo.setAttribute('aria-hidden', 'true');
+      panel.append(logo);
+    }
     function add(parent, [label, action, detail]) {
       const button = document.createElement('button');
       button.dataset.dwell = '';
@@ -130,7 +135,7 @@
     function step(key) {
       const first = key === 'likes';
       const selected = answers[key];
-      const title = first ? '1 de 2 · Do que gostas?' : '2 de 2 · Que traços te descrevem?';
+      const title = first ? 'Os meus gostos' : 'A minha personalidade';
       const toggle = (label, button) => {
         if (selected.has(label)) selected.delete(label);
         else selected.add(label);
@@ -139,7 +144,7 @@
       };
       screen(title, defaults[key].map(label => [label, event => toggle(label, event.currentTarget)]),
         first ? menu : () => step('likes'));
-      note('Escolhe uma ou mais opções.');
+      note(first ? '1 de 2 · Escolhe um ou mais gostos.' : '2 de 2 · Escolhe os traços que te descrevem.');
       const grid = panel.querySelector('.options');
       grid.classList.add('quiz');
       [...grid.children].forEach(button => button.setAttribute('aria-pressed', String(selected.has(button.textContent))));
@@ -154,16 +159,42 @@
     step('likes');
   }
 
+  function resultCover(book) {
+    const cover = document.createElement('div');
+    cover.className = 'match-cover';
+    cover.inert = true;
+    renderBookCover(cover, book);
+    return cover;
+  }
+
   function showMatches(list, back, index = 0) {
     if (!list.length) return screen('Não encontrámos uma correspondência para estas escolhas.', [], back);
-    const {book, reasons} = list[index];
+    const {book, reasons, score} = list[index];
     screen(book.name, [['Abrir livro', () => {
       close();
       openBook(book.id);
     }], ['Outra descoberta', menu]], back, list.length > 1 ?
       () => showMatches(list, back, (index + 1) % list.length) : null);
-    if (list.length > 1) note((index + 1) + ' de ' + list.length + ' pessoas');
-    reasons.forEach(note);
+    const result = document.createElement('div');
+    result.className = 'match-result';
+    const details = document.createElement('div');
+    const caption = document.createElement('strong');
+    caption.textContent = score === undefined ? 'Esta pessoa tem a tua idade.' :
+      index ? 'Também tens coisas em comum com esta pessoa.' :
+      'Pelas tuas respostas, esta é a pessoa com quem mais te pareces.';
+    details.append(caption);
+    for (const reason of reasons) {
+      const line = document.createElement('p');
+      line.textContent = reason;
+      details.append(line);
+    }
+    if (list.length > 1) {
+      const counter = document.createElement('small');
+      counter.textContent = (index + 1) + ' de ' + list.length + ' pessoas';
+      details.append(counter);
+    }
+    result.append(resultCover(book), details);
+    panel.firstChild.after(result);
   }
 
   function age() {
@@ -248,11 +279,11 @@
       portrait.alt = 'Fotografia com os traços mais semelhantes';
       portrait.src = match.src;
       const caption = document.createElement('p');
-      caption.textContent = 'O retrato com os traços mais parecidos com os teus.';
+      caption.textContent = 'Este é o livro da pessoa com os traços mais parecidos com os teus.';
       const pair = document.createElement('div');
       pair.className = 'face-pair';
       preview.srcObject = $('#camera').srcObject;
-      pair.append(preview, portrait);
+      pair.append(preview, portrait, resultCover(match.book));
       panel.firstChild.after(pair, caption);
     } catch (error) {
       if (!signal.aborted) retry('Não foi possível analisar o rosto. Verifica a câmara e a ligação à Internet.');
@@ -265,7 +296,23 @@
       ['A mesma idade', age, 'Encontra alguém da tua idade'],
       ['Explorar um objeto', () => objects(), 'Descobre a história por trás de cada objeto']
     ]);
-    panel.querySelector('.options').classList.add('routes');
+    const routes = panel.querySelector('.options');
+    routes.classList.add('routes');
+    const illustrations = [
+      'M17 25V12H30M70 12H83V25M17 75V88H30M70 88H83V75M50 17C15 16 24 82 50 82S85 16 50 17ZM35 40Q39 36 43 40M57 40Q61 36 65 40M50 42L47 54H52M41 63Q50 71 59 63',
+      'M50 84C39 73 13 57 13 36C13 13 40 11 50 32C60 11 87 13 87 36C87 57 61 73 50 84ZM50 70Q52 53 35 45Q34 61 50 60M50 55Q50 37 66 35Q68 51 50 51',
+      'M19 18H81V87H19ZM19 36H81M33 10V25M67 10V25M30 48H36M47 48H53M64 48H70M30 60H36M47 60H53M64 60H70M30 72H36M47 72H53M67 54a7 7 0 1 0 .1 0',
+      'M12 43L50 57L88 43V76L50 90L12 76ZM50 57V90M12 43L29 37M88 43L72 37M27 47L33 16L74 24L69 49M33 16L50 38L74 24M35 44L44 36M65 47L58 39'
+    ];
+    [...routes.children].forEach((button, index) => {
+      const art = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      art.setAttribute('viewBox', '0 0 100 100');
+      art.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS(art.namespaceURI, 'path');
+      path.setAttribute('d', illustrations[index]);
+      art.append(path);
+      button.insertBefore(art, button.querySelector('small'));
+    });
   }
   panel.addEventListener('click', () => {
     if (!panel.hidden) {

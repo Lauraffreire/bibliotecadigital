@@ -1,17 +1,23 @@
-#discover, #discovery button {
-  border: 1px solid var(--ink);
-  border-radius: 24px;
-  padding: .8em 1.25em;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
+/* A mesma paleta, papel e recortes das lombadas da estante. */
+#discover, #discovery {
+  --wine: #680e0e;
+  --cream: #f4e6cc;
+  --cut: polygon(3% 0,95% 0,100% 4%,100% 96%,96% 100%,3% 100%,0 97%,0 3%);
 }
 #discover {
   position: fixed;
   z-index: 6;
   top: var(--corner-top);
   right: var(--corner-right);
+  border: 0;
+  background: var(--cream);
+  color: var(--wine);
+  font-size: clamp(16px,2.4vmin,30px);
+  font-weight: 700;
+  padding: .8em 1.4em;
+  border-radius: 2em;
 }
+#discover::after { content: ' →'; }
 .reading #discover, #discover[hidden] { display: none; }
 #discovery:not([hidden]) {
   position: fixed;
@@ -20,49 +26,149 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 2vh;
-  background: var(--paper);
-  text-align: center;
-  font-size: clamp(15px, 2.4vmin, 28px);
-}
-#discovery h2 { margin: 0; font-size: 1.6em; }
-#discovery .options {
-  width: min(94vw, 950px);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.4vmin;
-}
-#discovery button { overflow-wrap: anywhere; min-height: 7vh; }
-#discovery small { display: block; margin-top: .35em; }
-#discover, #discovery button:hover, #discovery button.primary {
-  background: var(--ink);
+  gap: 2.5dvh;
+  background: var(--green);
   color: var(--paper);
+  text-align: center;
+  font: clamp(15px,2.5vmin,32px)/1.25 var(--sans);
 }
-#discovery nav { display: flex; gap: 1em; }
-#discovery :is(video, img) { max-width: 80vw; height: 36vh; object-fit: contain; border-radius: 16px; }
-#discovery video { transform: scaleX(-1); }
-#discovery p { margin: 0; max-width: 90vw; }
-#discovery .quiz, #discovery .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-#discovery .routes button { min-height: 22vh; }
-#discovery .routes small { margin-top: 1em; line-height: 1.4; }
-#discovery .options > :only-child { grid-column: 1 / -1; }
-#discovery [aria-pressed=true] { background: #570900; color: white; }
-#discovery [aria-pressed=true]::before { content: '✓ '; }
-#discovery button:disabled { opacity: .4; }
-#discovery p { width: min(90vw, 42em); line-height: 1.4; }
-@media (max-aspect-ratio: 4/5) {
-  #discovery .routes { grid-template-columns: 1fr; }
-  #discovery .routes button { min-height: 14vh; }
-  #discovery .quiz { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #discovery button { padding: .5em; }
+#discovery > .brand-wordmark {
+  position: absolute;
+  top: var(--corner-top);
+  left: var(--corner-left);
+  width: min(10vw,15vh);
+  pointer-events: none;
 }
-
-#discovery .gallery button { display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: 1vh; }
-#discovery .gallery svg { width: 11vmin; height: 11vmin; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+#discovery h2 {
+  width: min(74vw, 24em);
+  margin: 0;
+  font-size: clamp(24px,5vmin,68px);
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+#discovery p { margin: 0; width: min(88vw, 40em); line-height: 1.4; }
+#discovery .options {
+  width: min(86vw, 116vmin);
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.5vmin;
+}
+#discovery .options:empty { display: none; }
+#discovery .options > :only-child { grid-column: 1/-1; }
+#discovery nav { display: flex; gap: 1.3vmin; }
+#discovery :is(nav,.options) > button {
+  position: relative;
+  min-height: 7.5dvh;
+  padding: .65em 1.2em;
+  border: 0;
+  border-radius: 2em;
+  font: inherit;
+  font-weight: 700;
+  background: var(--cream);
+  color: var(--wine);
+  transition: transform .18s, background-color .18s;
+}
+#discovery nav > button { background: transparent; color: var(--paper); border: 1px solid currentColor; }
+#discovery :is(nav,.options) > button.primary,
+#discovery .options:not(.quiz,.routes,.gallery) > button:first-child { color: var(--paper); background: var(--wine); border-color: var(--wine); }
+#discovery button:disabled { opacity: .48; }
+#discovery small { display: block; font-size: .82em; margin-top: .3em; font-weight: 400; }
+#discovery .routes {
+  width: min(92vw,155vh);
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  align-items: end;
+  gap: 1.7vw;
+  padding: 3vh 2vw 0;
+  border-bottom: .75vh solid var(--paper);
+}
+#discovery .routes > button {
+  height: min(31vw,49vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4.5vh 1.2vw 3.5vh 2.3vw;
+  border-radius: 0;
+  clip-path: var(--cut);
+  background: var(--wine);
+  color: var(--cream);
+  font-size: min(2.05vw,3.3vh);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  background-image: linear-gradient(90deg,transparent 6%,currentColor 6% 7%,transparent 7% 8.5%,currentColor 8.5% 9%,transparent 9%);
+}
+#discovery .routes > button:nth-child(2) { background-color: var(--cream); color: var(--wine); height: min(33vw,52vh); }
+#discovery .routes > button:nth-child(3) { background-color: var(--ink); color: var(--cream); height: min(29vw,46vh); }
+#discovery .routes > button:nth-child(4) { background-color: var(--paper); color: var(--wine); }
+#discovery .routes > button::after {
+  content: '';
+  position: absolute;
+  inset: 96% 4% 2% 10%;
+  background: currentColor;
+  opacity: .55;
+  clip-path: polygon(0 60%,100% 0,98% 100%,0 100%);
+}
+#discovery .routes small { font-size: .66em; line-height: 1.25; letter-spacing: 0; }
+#discovery :is(.routes,.gallery) svg {
+  display:block;
+  width: 11vmin;
+  height: 11vmin;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#discovery .routes svg { width: min(11vw,17vh); height: min(11vw,17vh); stroke-width: 3; }
+#discovery .quiz, #discovery .gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#discovery :is(.quiz,.gallery) > button {
+  min-height: 10vh;
+  border-radius: 0;
+  clip-path: var(--cut);
+  background-image: linear-gradient(90deg,transparent 4%,currentColor 4% 5%,transparent 5% 6%,currentColor 6% 6.5%,transparent 6.5%);
+}
+#discovery .quiz > button[aria-pressed=true] { color: var(--paper); background-color: var(--wine); }
+#discovery .quiz > button[aria-pressed=true]::after { content: ' ✓'; }
+#discovery .gallery > button { display: flex; flex-direction: column-reverse; align-items: center; gap: 1vh; padding: 2vh 0; }
+#discovery .gallery > button:nth-child(3n+2) { background-color: var(--wine); color: var(--cream); }
+#discovery .gallery > button:nth-child(3n) { background-color: var(--ink); color: var(--paper); }
 #discovery .gallery button:nth-child(3n+1) svg { transform: rotate(-6deg); }
 #discovery .gallery button:nth-child(3n) svg { transform: rotate(6deg); }
-#discovery .face-pair { display: flex; gap: 2vw; }
-#discovery .face-pair > :is(video,img) { width: min(43vw, 36vh); height: min(43vw, 36vh); object-fit: cover; }
+#discovery :is(.options,nav) > button:is(:hover,.pointing,:focus-visible):enabled,
+#discover:is(:hover,.pointing,:focus-visible) { transform: translateY(-.55vh); background-color: var(--ink); color: var(--paper); }
+#discovery .routes > button:is(:hover,.pointing,:focus-visible):enabled { transform: translateY(-2vh); background-color: #c92c20; }
+#discovery > :is(video,img) { max-width: 80vw; height: 36vh; object-fit: contain; }
+#discovery video { transform: scaleX(-1); }
+#discovery .face-pair > :is(img,video) { clip-path: var(--cut); }
+#discovery .match-result > div:last-child { background: var(--cream); color: var(--wine); padding: 3vmin; clip-path: var(--cut); }
+#discovery .face-pair { display: flex; align-items: center; gap: 2vw; }
+#discovery .face-pair > :is(video,img) { width: min(31vw, 36vh); height: min(31vw, 36vh); object-fit: cover; }
+#discovery .match-result { display: flex; align-items: center; gap: 4vw; text-align: left; }
+#discovery .match-result > div:last-child { width: min(51vw, 23em); display: grid; gap: 1.4vh; }
+#discovery .match-result strong { font-size: 1.2em; line-height: 1.2; }
+#discovery .match-result p { width: auto; font-size: .92em; }
+#discovery .match-cover { width: min(34vw, 33vh); filter: drop-shadow(4px 7px 5px #24181626); }
+#discovery .face-pair .match-cover { width: min(25vw, 26vh); }
+#discovery .match-cover .sheet { width: 100%; }
+#discovery .match-cover button.photo { padding: 0; border: 0; min-height: 0; border-radius: 0; }
+#discovery .match-cover .photo img { height: 100%; border-radius: 0; object-fit: cover; }
 @media (max-aspect-ratio: 4/5) {
   #discovery .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  #discovery .routes { grid-template-columns: repeat(2,minmax(0,1fr)); width: 84vw; gap: 1.4vh 3vw; padding-top: 0; }
+  #discovery .routes > button:nth-child(n) { height: 29vh; padding: 2.4vh 2vw 2vh 5vw; font-size: min(4.4vw,2.7vh); }
+  #discovery .routes svg { width: 10vh; height: 10vh; }
+  #discovery .quiz { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #discovery .quiz > button { min-height: 7.5vh; padding: .4em; }
+  #discovery nav > button { padding: .5em .8em; }
+  #discovery .match-result strong { font-size: 1em; }
+  #discovery .match-result { gap: 2vw; }
+  #discovery .match-result > div:last-child { width: 55vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #discovery .options > button { transition: none; }
 }

@@ -101,17 +101,20 @@ function openBook(id) {
   });
 }
 
-function renderCover() {
-  const preview = $('#cover-preview');
-  const cover = currentBook.coverDesign || {
-    background: /^#[0-9a-f]{6}$/i.test(currentBook.color) ? currentBook.color : '#697658',
+function renderBookCover(preview, book) {
+  const cover = book.coverDesign || {
+    background: /^#[0-9a-f]{6}$/i.test(book.color) ? book.color : '#697658',
     elements: [{
-      type: 'text', text: currentBook.name || 'O meu livro', x: 55, y: 65, width: 490, height: 180,
+      type: 'text', text: book.name || 'O meu livro', x: 55, y: 65, width: 490, height: 180,
       rotation: 0, color: '#ffffff', fontSize: 48, align: 'left'
     }]
   };
   preview.innerHTML = designHTML(cover);
   preview.firstElementChild.classList.add('closed-book-cover');
+}
+
+function renderCover() {
+  renderBookCover($('#cover-preview'), currentBook);
 }
 
 function coverSlotBounds() {
