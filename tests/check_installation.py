@@ -40,6 +40,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        self.path = self.path.split('?', 1)[0]
         if self.path == '/favicon.ico':
             self.send_response(204)
             self.end_headers()

@@ -270,7 +270,7 @@
 
       });
       if (signal.aborted) return;
-      if (!match || !books.includes(match.book)) return retry('Não encontrei um retrato individual para comparar.');
+      if (!match || !books.includes(match.book)) return retry('Ainda não há retratos autorizados e preparados para comparar.');
       screen(match.book.name, [['Abrir livro', () => {
         close();
         openBook(match.book.id);
