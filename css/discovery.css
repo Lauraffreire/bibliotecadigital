@@ -75,8 +75,7 @@
 #discovery button:disabled { opacity: .48; }
 #discovery small { display: block; font-size: .82em; margin-top: .3em; font-weight: 400; }
 /* Lombadas horizontais do menu de descoberta. */
-#discovery:has(.routes) { background: #1e1e1e; gap: 9dvh; }
-#discovery:has(.routes) .brand-you { color: #f43220; }
+#discovery:has(.routes) { gap: 9dvh; }
 #discovery:has(.routes) nav {
   position: absolute;
   top: var(--corner-top);
