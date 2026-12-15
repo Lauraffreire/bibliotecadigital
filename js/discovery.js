@@ -3,23 +3,29 @@
   const launch = $('#discover');
   const normalize = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const tags = (book, key) => String(book.discovery?.[key] || '').split(',').map(s => s.trim()).filter(Boolean);
+  const tags = (book, key) => key === 'object' ? [] :
+    String(book.discovery?.[key] || '').split(',').map(s => s.trim()).filter(Boolean);
   const defaults = {
     likes: ['Música', 'Fotografia', 'Cozinhar', 'Viajar', 'Dança', 'Leitura'],
-    object: ['Carta', 'Relógio', 'Livro', 'Fotografia'],
+    object: ['Carta', 'Relógio', 'Livro', 'Fotografia', 'Chave', 'Chávena', 'Caixa', 'Caderno',
+      'Máquina fotográfica', 'Bicicleta', 'Guitarra', 'Disco', 'Cassete', 'Telefone', 'Mala',
+      'Boneca', 'Brinquedo', 'Avental', 'Anel', 'Colar', 'Pulseira', 'Lenço', 'Postal', 'Bilhete'],
     place: ['Praia', 'Casa', 'Jardim', 'Mar'],
     emotion: ['Alegria', 'Saudade', 'Amor', 'Medo']
   };
-  function mentions(book, term) {
+  function mentions(book, term, key) {
+    const forms = [term];
+    if (key === 'object') forms.push(term === 'postal' ? 'postais' : term === 'anel' ? 'aneis' :
+      term.split(' ').map(word => word + 's').join(' '));
     return bookPages(book).some(page => [page.title, page.text,
       ...(page.design?.elements || []).map(item => item.text)].some(text =>
-      text && (' ' + normalize(text) + ' ').includes(' ' + term + ' ')));
+      text && forms.some(form => (' ' + normalize(text) + ' ').includes(' ' + form + ' '))));
   }
   function matches(key, value) {
     const term = normalize(value);
     const direct = book => tags(book, key).some(tag => normalize(tag) === term);
     return books.filter(direct).map(book => [book, 'Informação do livro']).concat(
-      defaults[key] ? books.filter(book => !direct(book) && mentions(book, term))
+      defaults[key] ? books.filter(book => !direct(book) && mentions(book, term, key))
         .map(book => [book, 'Palavra encontrada na história']) : []);
   }
   let timeout;
