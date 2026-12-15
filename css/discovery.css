@@ -67,15 +67,15 @@
   font-weight: 700;
   background: var(--cream);
   color: var(--wine);
-  transition: transform .18s, background-color .18s;
+  transition: transform .18s;
 }
 #discovery nav > button { background: transparent; color: var(--paper); border: 1px solid currentColor; }
 #discovery :is(nav,.options) > button.primary,
-#discovery .options:not(.quiz,.routes,.gallery) > button:first-child { color: var(--paper); background: var(--wine); border-color: var(--wine); }
+#discovery .options:not(.quiz,.routes) > button:first-child { color: var(--paper); background: var(--wine); border-color: var(--wine); }
 #discovery button:disabled { opacity: .48; }
 #discovery small { display: block; font-size: .82em; margin-top: .3em; font-weight: 400; }
 /* Lombadas horizontais do menu de descoberta. */
-#discovery:has(.routes) { gap: 9dvh; }
+#discovery:has(.routes) { gap: 6dvh; }
 #discovery:has(.routes) nav {
   position: absolute;
   top: var(--corner-top);
@@ -95,15 +95,14 @@
 }
 #discovery .discovery-back::before { width: 86%; }
 #discovery:has(.routes) nav > button.discovery-back:is(:hover,.pointing,:focus-visible) {
-  color: white;
   transform: translateX(-4px);
 }
 #discovery .routes {
-  width: min(94vw, 165dvh);
-  grid-template-columns: 1fr 1fr;
+  width: min(88vw, 100dvh);
+  grid-template-columns: 1fr;
   justify-items: center;
   align-items: center;
-  gap: 8dvh 4vw;
+  gap: 2dvh;
 }
 #discovery .routes > button {
   --band: var(--cream);
@@ -112,7 +111,7 @@
   --label: 70%;
   padding: 0;
   width: 85%;
-  height: min(7vw, 14dvh);
+  height: min(14vw, 15dvh);
   font-size: 0;
   color: var(--paper);
   background: var(--wine);
@@ -137,7 +136,6 @@
   clip-path: polygon(0 3%,1% 0,99% 0,100% 3%,99.6% 98%,99% 100%,1% 100%,.5% 98%);
 }
 #discovery .routes > button:nth-child(2) {
-  grid-area: 2 / 1;
   --angle: .7deg;
   --centre: 53%;
   --bands: linear-gradient(90deg,transparent 5%,var(--band) 5% 8%,transparent 8% 12.5%,var(--band) 12.5% 15%,transparent 15%);
@@ -150,13 +148,6 @@
   --bands: linear-gradient(90deg,transparent 85%,var(--band) 85% 88%,transparent 88%);
   width: 74%;
   background-color: #f43220;
-}
-#discovery .routes > button:nth-child(4) {
-  --angle: .6deg;
-  --centre: 43%;
-  --bands: linear-gradient(87deg,transparent 82%,var(--band) 82% 85%,transparent 85% 89%,var(--band) 89% 92%,transparent 92%);
-  background-color: #2b201d;
-  clip-path: polygon(0 4%,2% 0,97% 2%,100% 9%,100% 96%,97% 100%,5% 99%,3% 96%);
 }
 #discovery .routes small { display: none; }
 #discovery .routes .brand-lettering {
@@ -171,22 +162,10 @@
 @media (max-aspect-ratio: 1/1) {
   #discovery:has(.routes) { gap: 6dvh; }
   #discovery:has(.routes) h2 { font-size: 5.5vw; }
-  #discovery .routes { width: 98vw; gap: 5vh 1vw; }
-  #discovery .routes > button:nth-child(n) { width: 98%; height: 12vw; }
+  #discovery .routes { width: 94vw; }
+  #discovery .routes > button { height: 16vw; }
 }
-#discovery .gallery {
-  --sand: #e6b987;
-  --ground: var(--green);
-  row-gap: 2vh;
-}
-#discovery .gallery svg {
-  display: block;
-  width: min(18vmin, 16dvh);
-  height: min(18vmin, 16dvh);
-  transform: rotate(var(--angle, 0deg));
-  transition: transform .18s ease;
-}
-#discovery .quiz, #discovery .gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#discovery .quiz { grid-template-columns: repeat(3,minmax(0,1fr)); }
 #discovery .quiz > button {
   min-height: 10vh;
   border-radius: 0;
@@ -195,26 +174,9 @@
 }
 #discovery .quiz > button[aria-pressed=true] { color: var(--paper); background-color: var(--wine); }
 #discovery .quiz > button[aria-pressed=true]::after { content: ' ✓'; }
-#discovery .options.gallery > button {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  justify-content: center;
-  gap: 1vh;
-  padding: 1.2vh 0;
-  background: transparent;
-  color: var(--paper);
-  border-radius: 0;
-}
-#discovery .gallery button:nth-child(3n+1) { --angle: -7deg; }
-#discovery .gallery button:nth-child(3n) { --angle: 5deg; }
-#discovery .gallery button:is(:hover,.pointing,:focus-visible) svg { transform: scale(1.13); }
-@media (prefers-reduced-motion: reduce) {
-  #discovery .gallery svg { transition: none; }
-}
-#discovery :is(.options:not(.gallery),nav) > button:is(:hover,.pointing,:focus-visible):enabled,
-#discover:is(:hover,.pointing,:focus-visible) { transform: translateY(-.55vh); background-color: var(--ink); color: var(--paper); }
-#discovery .routes > button:is(:hover,.pointing,:focus-visible):enabled { transform: scale(1.045); background-color: #fff1ca; color: var(--wine); --band: var(--wine); }
+#discovery :is(.options,nav) > button:is(:hover,.pointing,:focus-visible):enabled,
+#discover:is(:hover,.pointing,:focus-visible) { transform: translateY(-.55vh); }
+#discovery .routes > button:is(:hover,.pointing,:focus-visible):enabled { transform: scale(1.045); }
 #discovery > :is(video,img) { max-width: 80vw; height: 36vh; object-fit: contain; }
 #discovery video { transform: scaleX(-1); }
 #discovery .face-pair > :is(img,video) { clip-path: var(--cut); }
@@ -230,10 +192,6 @@
 #discovery .match-cover .sheet { width: 100%; }
 #discovery .match-cover button.photo { padding: 0; border: 0; min-height: 0; border-radius: 0; }
 #discovery .match-cover .photo img { height: 100%; border-radius: 0; object-fit: cover; }
-@media (max-aspect-ratio: 4/5) {
-  #discovery .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (max-aspect-ratio: 1/1) {
   #discovery .quiz { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #discovery .quiz > button { min-height: 7.5vh; padding: .4em; }

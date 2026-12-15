@@ -46,7 +46,11 @@
       button.click();
     };
     document.querySelector('#discover').click();
-    assert(document.querySelectorAll('#discovery .options button').length === 4, 'Quatro modos de descoberta');
+    const routes = [...document.querySelectorAll('#discovery .routes button')];
+    assert(routes.length === 3, 'Três modos de descoberta');
+    const bounds = routes.map(button => button.getBoundingClientRect());
+    assert(bounds[0].bottom <= bounds[1].top && bounds[1].bottom <= bounds[2].top &&
+      bounds[2].bottom <= innerHeight, 'Três lombadas numa coluna');
     const compare = window.compareBookFaces;
     window.compareBookFaces = async () => ({book: books[1], src: testPhoto});
     select('Pelo meu rosto');
@@ -72,13 +76,7 @@
     ['Voltar','2','2','Ver resultado'].forEach(select);
     assert(document.querySelector('#discovery-title').textContent.includes('ninguém'), 'Sem aproximação da idade');
     select('Voltar');
-    select('Explorar um objeto');
-    assert(document.querySelector('#discovery .gallery svg path'), 'Galeria ilustrada');
-    select('Carta');
-    assert(document.querySelector('#discovery').textContent.includes('na gaveta'), 'Mostrar excerto do objeto');
-    select('Ler a história');
-    assert(currentBook.id === testBook.id && spreadIndex === 1 && !coverClosed, 'Abrir na página do objeto');
-    returnToShelf();
+    select('Estante');
     books = savedBooks;
     const logo = document.querySelector('.installation-title');
     const invitation = document.querySelector('footer .website-invitation');
