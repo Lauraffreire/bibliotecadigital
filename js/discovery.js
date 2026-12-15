@@ -298,21 +298,58 @@
     ]);
     const routes = panel.querySelector('.options');
     routes.classList.add('routes');
-    const illustrations = [
-      'M17 25V12H30M70 12H83V25M17 75V88H30M70 88H83V75M50 17C15 16 24 82 50 82S85 16 50 17ZM35 40Q39 36 43 40M57 40Q61 36 65 40M50 42L47 54H52M41 63Q50 71 59 63',
-      'M50 84C39 73 13 57 13 36C13 13 40 11 50 32C60 11 87 13 87 36C87 57 61 73 50 84ZM50 70Q52 53 35 45Q34 61 50 60M50 55Q50 37 66 35Q68 51 50 51',
-      'M19 18H81V87H19ZM19 36H81M33 10V25M67 10V25M30 48H36M47 48H53M64 48H70M30 60H36M47 60H53M64 60H70M30 72H36M47 72H53M67 54a7 7 0 1 0 .1 0',
-      'M12 43L50 57L88 43V76L50 90L12 76ZM50 57V90M12 43L29 37M88 43L72 37M27 47L33 16L74 24L69 49M33 16L50 38L74 24M35 44L44 36M65 47L58 39'
-    ];
-    [...routes.children].forEach((button, index) => {
-      const art = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      art.setAttribute('viewBox', '0 0 100 100');
-      art.setAttribute('aria-hidden', 'true');
-      const path = document.createElementNS(art.namespaceURI, 'path');
-      path.setAttribute('d', illustrations[index]);
-      art.append(path);
-      button.insertBefore(art, button.querySelector('small'));
-    });
+    for (const button of routes.children) {
+      const title = button.firstChild.textContent;
+      button.setAttribute('aria-label', title + '. ' + button.querySelector('small').textContent);
+      button.insertAdjacentHTML('beforeend', brandLettering(title));
+    }
+  }
+  // Contornos das letras recortadas da identidade visual.
+  const brandGlyphs = {
+    A: [106, 'M0 99 39 1 63 0 106 96 76 100 64 75 36 75 27 99Z M40 61 58 60 48 35Z'],
+    B: [64, 'M0 1Q47-4 55 14Q62 30 37 43Q69 52 62 74Q53 99 3 100Z'],
+    C: [70, 'M67 0 70 18Q32 18 29 49Q27 80 69 76L69 98Q40 105 19 91Q-4 77 0 47Q6 5 67 0Z'],
+    D: [72, 'M0 1Q32-4 53 12Q76 29 71 59Q64 95 1 100Z'],
+    E: [69, 'M0 2 65 0 67 17 30 19 30 39 65 37 66 55 30 57 31 82 68 80 69 101 2 100Z'],
+    F: [66, 'M0 2 64 0 66 18 30 19 29 39 63 37 63 56 28 57 29 100 1 101Z'],
+    G: [94, 'M77 1 81 16Q54 15 42 32Q27 54 40 69Q49 81 67 80L67 63 55 62 55 48 94 45 92 91Q79 103 52 103Q19 104 5 80Q-9 55 9 29Q32-3 77 1Z'],
+    H: [86, 'M0 1 28 0 29 38 57 37 58 2 85 0 86 99 57 101 57 57 29 58 28 99 1 100Z'],
+    J: [65, 'M8 1 64 0 65 65Q65 105 0 100L2 78Q36 81 36 61L35 20 8 21Z'],
+    X: [98, 'M0 3 33 0 50 31 69 1 97 4 65 49 98 97 66 101 48 69 27 100 0 96 32 48Z'],
+    I: [29, 'M0 2 27 1 29 99 0 100Z'],
+    L: [73, 'M1 1 29 0 28 77 73 72 72 99 0 98Z'],
+    M: [115, 'M0 99 15 3 32 1 57 43 83 2 99 1 115 97 87 100 77 50 57 86 33 50 25 99Z'],
+    N: [88, 'M0 0 20 7 60 58 59 1 87 1 88 100 59 98 25 58 23 99 0 100Z'],
+    O: [96, 'M49 0C78-2 98 21 96 52C94 81 73 102 47 102C18 101-2 80 0 48C1 23 27 0 49 0Z M55 16C43 23 33 39 34 54C34 72 41 82 48 84C57 78 61 63 60 46C60 33 59 20 55 16Z'],
+    P: [69, 'M0 1Q34-3 56 9Q72 17 69 33Q65 54 27 63L29 98 1 100Z'],
+    R: [75, 'M0 1Q63-4 69 17Q77 36 44 54L75 86 59 101 29 67 29 99 0 101Z'],
+    S: [65, 'M60 0 64 18Q21 19 45 43Q70 62 64 79Q57 104 7 101L1 77Q40 78 22 61Q-8 42 1 23Q13 0 60 0Z'],
+    T: [80, 'M0 1 80 0 80 20 55 20 50 99 26 100 24 20 0 21Z'],
+    U: [84, 'M0 1 30 2Q28 63 33 75Q42 94 49 73Q55 58 54 1L84 2Q85 46 80 70Q74 100 45 102Q10 104 3 72Q-1 52 0 1Z'],
+    V: [108, 'M0 3 36 0 57 63 79 1 108 2 70 99 34 101Z'],
+    Y: [93, 'M0 10 24 0 47 33 67 0 93 6 57 60 56 102 21 102 33 55Z'],
+    '.': [34, 'M0 75 33 73 34 106 2 108Z']
+  };
+
+  function brandLettering(text) {
+    let width = 0;
+    const paths = [...text.toUpperCase()].map(character => {
+      if (character === ' ') {
+        width += 35;
+        return '';
+      }
+      const [letter, mark] = character.normalize('NFD');
+      const [advance, path] = brandGlyphs[letter];
+      const accent = {
+        '\u0301': ' M36-10 56-29 73-26 55-10Z',
+        '\u0303': ' M22-9Q26-31 43-26L56-21Q64-17 68-27L81-24Q76-4 60-8L44-13Q36-17 33-8Z'
+      }[mark] || '';
+      const glyph = '<path transform="translate(' + width + ')" d="' + path + accent + '"/>';
+      width += advance + 8;
+      return glyph;
+    }).join('');
+    return '<svg class="brand-lettering" aria-hidden="true" viewBox="0 -30 ' + (width - 8) +
+      ' 140"><g fill="currentColor" fill-rule="evenodd">' + paths + '</g></svg>';
   }
   panel.addEventListener('click', () => {
     if (!panel.hidden) {

@@ -74,43 +74,92 @@
 #discovery .options:not(.quiz,.routes,.gallery) > button:first-child { color: var(--paper); background: var(--wine); border-color: var(--wine); }
 #discovery button:disabled { opacity: .48; }
 #discovery small { display: block; font-size: .82em; margin-top: .3em; font-weight: 400; }
+/* Lombadas horizontais do menu de descoberta. */
+#discovery:has(.routes) { background: #1e1e1e; gap: 9dvh; }
+#discovery:has(.routes) .brand-you { color: #f43220; }
+#discovery:has(.routes) nav {
+  position: absolute;
+  top: var(--corner-top);
+  right: var(--corner-right);
+}
+#discovery:has(.routes) h2 { font-size: min(4.5vmin, 56px); }
 #discovery .routes {
-  width: min(92vw,155vh);
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  align-items: end;
-  gap: 1.7vw;
-  padding: 3vh 2vw 0;
-  border-bottom: .75vh solid var(--paper);
+  width: min(94vw, 165dvh);
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: 8dvh 4vw;
 }
 #discovery .routes > button {
-  height: min(31vw,49vh);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4.5vh 1.2vw 3.5vh 2.3vw;
-  border-radius: 0;
-  clip-path: var(--cut);
+  --band: var(--cream);
+  --angle: 1deg;
+  --centre: 50%;
+  --label: 70%;
+  padding: 0;
+  width: 85%;
+  height: min(7vw, 14dvh);
+  font-size: 0;
+  color: var(--paper);
   background: var(--wine);
-  color: var(--cream);
-  font-size: min(2.05vw,3.3vh);
-  line-height: 1.08;
-  letter-spacing: -.025em;
-  background-image: linear-gradient(90deg,transparent 6%,currentColor 6% 7%,transparent 7% 8.5%,currentColor 8.5% 9%,transparent 9%);
+  border-radius: 0;
+  transform: rotate(var(--angle));
+  clip-path: polygon(0 5%,4% 0,96% 1%,100% 7%,99% 97%,96% 100%,4% 99%,1% 95%);
 }
-#discovery .routes > button:nth-child(2) { background-color: var(--cream); color: var(--wine); height: min(33vw,52vh); }
-#discovery .routes > button:nth-child(3) { background-color: var(--ink); color: var(--cream); height: min(29vw,46vh); }
-#discovery .routes > button:nth-child(4) { background-color: var(--paper); color: var(--wine); }
-#discovery .routes > button::after {
+#discovery .routes > button::before {
   content: '';
   position: absolute;
-  inset: 96% 4% 2% 10%;
-  background: currentColor;
-  opacity: .55;
-  clip-path: polygon(0 60%,100% 0,98% 100%,0 100%);
+  inset: 0;
+  background: var(--bands);
 }
-#discovery .routes small { font-size: .66em; line-height: 1.25; letter-spacing: 0; }
-#discovery :is(.routes,.gallery) svg {
+#discovery .routes > button:first-child {
+  --band: var(--wine);
+  --angle: 1.5deg;
+  --centre: 53%;
+  --label: 61%;
+  --bands: linear-gradient(90deg,transparent 10%,var(--band) 10% 13%,transparent 13% 17%,var(--band) 17% 20%,transparent 20% 91%,var(--band) 91% 94%,transparent 94%);
+  color: var(--wine);
+  background-color: var(--paper);
+  clip-path: polygon(0 3%,1% 0,99% 0,100% 3%,99.6% 98%,99% 100%,1% 100%,.5% 98%);
+}
+#discovery .routes > button:nth-child(2) {
+  grid-area: 2 / 1;
+  --angle: .7deg;
+  --centre: 53%;
+  --bands: linear-gradient(90deg,transparent 5%,var(--band) 5% 8%,transparent 8% 12.5%,var(--band) 12.5% 15%,transparent 15%);
+  width: 99%;
+  clip-path: polygon(0 7%,3% 0,94% 1%,97% 6%,100% 97%,96% 100%,3% 97%,0 93%);
+}
+#discovery .routes > button:nth-child(3) {
+  --angle: 1.2deg;
+  --centre: 45%;
+  --bands: linear-gradient(90deg,transparent 85%,var(--band) 85% 88%,transparent 88%);
+  width: 74%;
+  background-color: #f43220;
+}
+#discovery .routes > button:nth-child(4) {
+  --angle: .6deg;
+  --centre: 43%;
+  --bands: linear-gradient(87deg,transparent 82%,var(--band) 82% 85%,transparent 85% 89%,var(--band) 89% 92%,transparent 92%);
+  background-color: #2b201d;
+  clip-path: polygon(0 4%,2% 0,97% 2%,100% 9%,100% 96%,97% 100%,5% 99%,3% 96%);
+}
+#discovery .routes small { display: none; }
+#discovery .routes .brand-lettering {
+  position: absolute;
+  top: 50%;
+  left: var(--centre);
+  width: var(--label);
+  height: 45%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  #discovery:has(.routes) { gap: 6dvh; }
+  #discovery:has(.routes) h2 { font-size: 5.5vw; }
+  #discovery .routes { width: 98vw; gap: 5vh 1vw; }
+  #discovery .routes > button:nth-child(n) { width: 98%; height: 12vw; }
+}
+#discovery .gallery svg {
   display:block;
   width: 11vmin;
   height: 11vmin;
@@ -121,7 +170,6 @@
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-#discovery .routes svg { width: min(11vw,17vh); height: min(11vw,17vh); stroke-width: 3; }
 #discovery .quiz, #discovery .gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
 #discovery :is(.quiz,.gallery) > button {
   min-height: 10vh;
@@ -138,7 +186,7 @@
 #discovery .gallery button:nth-child(3n) svg { transform: rotate(6deg); }
 #discovery :is(.options,nav) > button:is(:hover,.pointing,:focus-visible):enabled,
 #discover:is(:hover,.pointing,:focus-visible) { transform: translateY(-.55vh); background-color: var(--ink); color: var(--paper); }
-#discovery .routes > button:is(:hover,.pointing,:focus-visible):enabled { transform: translateY(-2vh); background-color: #c92c20; }
+#discovery .routes > button:is(:hover,.pointing,:focus-visible):enabled { transform: scale(1.045); background-color: #fff1ca; color: var(--wine); --band: var(--wine); }
 #discovery > :is(video,img) { max-width: 80vw; height: 36vh; object-fit: contain; }
 #discovery video { transform: scaleX(-1); }
 #discovery .face-pair > :is(img,video) { clip-path: var(--cut); }
@@ -159,9 +207,6 @@
 }
 
 @media (max-aspect-ratio: 1/1) {
-  #discovery .routes { grid-template-columns: repeat(2,minmax(0,1fr)); width: 84vw; gap: 1.4vh 3vw; padding-top: 0; }
-  #discovery .routes > button:nth-child(n) { height: 29vh; padding: 2.4vh 2vw 2vh 5vw; font-size: min(4.4vw,2.7vh); }
-  #discovery .routes svg { width: 10vh; height: 10vh; }
   #discovery .quiz { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #discovery .quiz > button { min-height: 7.5vh; padding: .4em; }
   #discovery nav > button { padding: .5em .8em; }
