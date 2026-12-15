@@ -39,3 +39,6 @@
   color: var(--paper);
 }
 #discovery nav { display: flex; gap: 1em; }
+#discovery :is(video, img) { max-width: 80vw; height: 36vh; object-fit: contain; border-radius: 16px; }
+#discovery video { transform: scaleX(-1); }
+#discovery p { margin: 0; max-width: 90vw; }

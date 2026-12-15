@@ -23,7 +23,16 @@
         .map(book => [book, 'Palavra encontrada na história']) : []);
   }
   let timeout;
+  let faceSession;
+  function stopFace() {
+    faceSession?.abort();
+    faceSession = null;
+    const preview = panel.querySelector('video');
+    if (preview) preview.srcObject = null;
+  }
+  window.addEventListener('pagehide', close);
   function close() {
+    stopFace();
     clearTimeout(timeout);
     panel.hidden = true;
     panel.replaceChildren();
@@ -31,6 +40,7 @@
     launch.hidden = false;
   }
   function screen(title, options, back, more) {
+    stopFace();
     clearTimeout(timeout);
     timeout = setTimeout(close, 60000);
     launch.hidden = true;
@@ -89,11 +99,36 @@
     screen('Que idade tens? ' + input, keys, menu);
     panel.querySelector('.options').style.gridTemplateColumns = 'repeat(3, 1fr)';
   }
-  function face() {
-    screen('Que traço queres comparar?', [
-      ['Forma do rosto', () => choose('face', 'Qual é a forma do teu rosto?', face)],
-      ['Cor dos olhos', () => choose('eyes', 'De que cor são os teus olhos?', face)]
-    ], menu);
+  async function face() {
+    screen('Olha de frente para a câmara', [], menu);
+    faceSession = new AbortController();
+    const { signal } = faceSession;
+    const preview = document.createElement('video');
+    preview.muted = preview.autoplay = preview.playsInline = true;
+    preview.srcObject = $('#camera').srcObject;
+    const status = document.createElement('p');
+    panel.querySelector('nav').before(preview, status);
+    const retry = message => screen(message, [['Tentar novamente', face]], menu);
+    try {
+      const match = await compareBookFaces($('#camera'), signal, message => {
+        status.textContent = message;
+        if (message.startsWith('A comparar')) preview.hidden = true;
+      });
+      if (signal.aborted) return;
+      if (!match || !books.includes(match.book)) return retry('Não encontrei um retrato individual para comparar.');
+      screen(match.book.name, [['Abrir livro', () => {
+        close();
+        openBook(match.book.id);
+      }], ['Repetir', face]], menu);
+      const portrait = new Image();
+      portrait.alt = 'Fotografia com os traços mais semelhantes';
+      portrait.src = match.src;
+      const caption = document.createElement('p');
+      caption.textContent = 'O retrato com os traços mais parecidos com os teus.';
+      panel.firstChild.after(portrait, caption);
+    } catch (error) {
+      if (!signal.aborted) retry('Não foi possível analisar o rosto. Verifica a câmara e a ligação à Internet.');
+    }
   }
   function memories() {
     screen('Escolhe uma memória', [['object', 'Objeto'], ['place', 'Lugar'], ['emotion', 'Emoção']]
@@ -101,7 +136,7 @@
   }
   function menu() {
     screen('Como queres descobrir uma pessoa?', [
-      ['Pelo meu rosto', face, 'Escolhe um traço em comum'],
+      ['Pelo meu rosto', face, 'A câmara compara o teu rosto sem guardar a imagem'],
       ['Pelas minhas escolhas', () => choose('likes', 'Do que gostas?', menu), 'Encontra um gosto em comum'],
       ['Pela minha idade', () => age(), 'Conhece alguém da tua idade'],
       ['Pelas minhas memórias', memories, 'Escolhe um objeto, lugar ou emoção']
