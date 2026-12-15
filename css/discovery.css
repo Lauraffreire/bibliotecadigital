@@ -42,7 +42,7 @@
 #discovery :is(video, img) { max-width: 80vw; height: 36vh; object-fit: contain; border-radius: 16px; }
 #discovery video { transform: scaleX(-1); }
 #discovery p { margin: 0; max-width: 90vw; }
-#discovery .quiz, #discovery .routes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#discovery .quiz, #discovery .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #discovery .routes button { min-height: 22vh; }
 #discovery .routes small { margin-top: 1em; line-height: 1.4; }
 #discovery .options > :only-child { grid-column: 1 / -1; }
@@ -55,4 +55,14 @@
   #discovery .routes button { min-height: 14vh; }
   #discovery .quiz { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #discovery button { padding: .5em; }
+}
+
+#discovery .gallery button { display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: 1vh; }
+#discovery .gallery svg { width: 11vmin; height: 11vmin; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+#discovery .gallery button:nth-child(3n+1) svg { transform: rotate(-6deg); }
+#discovery .gallery button:nth-child(3n) svg { transform: rotate(6deg); }
+#discovery .face-pair { display: flex; gap: 2vw; }
+#discovery .face-pair > :is(video,img) { width: min(43vw, 36vh); height: min(43vw, 36vh); object-fit: cover; }
+@media (max-aspect-ratio: 4/5) {
+  #discovery .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

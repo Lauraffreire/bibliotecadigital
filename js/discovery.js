@@ -5,11 +5,35 @@
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const tags = (book, key) => key === 'object' ? [] :
     String(book.discovery?.[key] || '').split(',').map(s => s.trim()).filter(Boolean);
+  const drawings = {
+    Carta: 'M6 14H58V50H6Z M6 14L32 35 58 14M6 50L24 29M58 50L40 29',
+    Relógio: 'M23 16L25 3H39L41 16M23 48L25 61H39L41 48M32 14a18 18 0 1 0 .1 0M32 21V32L41 37',
+    Livro: 'M32 17Q21 9 5 12V49Q19 46 32 54Q45 46 59 49V12Q43 9 32 17V54M12 22L24 25M40 25L52 22',
+    Fotografia: 'M10 5H54V59H10ZM16 11H48V44H16ZM16 38L27 25 37 36 42 31 48 39M38 17a3 3 0 1 0 .1 0',
+    Chave: 'M32 30A15 15 0 1 0 24 38L46 60 57 49 51 43 46 48 41 43 46 38 40 32 36 36ZM17 15a4 4 0 1 0 .1 0',
+    Chávena: 'M10 24H46V34Q46 51 28 51T10 34ZM46 27Q65 26 56 39L44 42M6 55H55M22 17Q16 12 22 6M34 17Q28 12 34 6',
+    Caixa: 'M6 19L32 7 58 19 32 31ZM6 19V45L32 58 58 45V19M32 31V58M19 13L45 25V36',
+    Caderno: 'M13 6H53V58H13ZM7 16H19M7 27H19M7 38H19M7 49H19M27 19H45M27 26H41',
+    'Máquina fotográfica': 'M5 18H20L24 11H40L44 18H59V52H5ZM32 23a12 12 0 1 0 .1 0M49 24H53',
+    Bicicleta: 'M15 31a12 12 0 1 0 .1 0M49 31a12 12 0 1 0 .1 0M15 43L24 24H43L31 43H15M31 43L21 16M16 16H26M49 43L40 11H49',
+    Guitarra: 'M37 24L52 5 59 12 40 30Q44 41 33 42C31 66 3 60 6 42Q8 33 19 31Q21 19 32 24ZM25 32a5 5 0 1 0 .1 0M14 42L22 50',
+    Disco: 'M32 5a27 27 0 1 0 .1 0M32 22a10 10 0 1 0 .1 0M32 31v2M12 32Q13 17 26 13M52 32Q51 47 38 51',
+    Cassete: 'M5 13H59V51H5ZM13 51L18 41H46L51 51M19 23a6 6 0 1 0 .1 0H45a6 6 0 1 1-.1 12H19',
+    Telefone: 'M6 23Q5 6 32 6T58 23L45 25 42 17H22L19 25ZM23 25H41L55 45V56H9V45ZM32 32a8 8 0 1 0 .1 0',
+    Mala: 'M5 18H59V52H5ZM23 18V10H41V18M16 18V52M48 18V52',
+    Boneca: 'M32 5a11 11 0 1 0 .1 0M26 27L15 48H49L38 27M26 48V59M38 48V59M9 34L25 28M55 34L39 28M28 15h1M35 15h1',
+    Brinquedo: 'M9 38V19H25V38H54V51H9ZM38 38V27H50V38M19 48a5 5 0 1 0 .1 0M44 48a5 5 0 1 0 .1 0M6 19H28M42 20Q35 13 44 8',
+    Avental: 'M24 18Q24 1 32 4Q40 4 40 18M23 17H41Q41 29 49 31L53 58H11L15 31Q23 29 23 17ZM23 36H41V46Q32 52 23 46Z',
+    Anel: 'M32 22a19 19 0 1 0 .1 0M32 22L20 11 25 5H39L44 11ZM20 11H44',
+    Colar: 'M9 7Q9 41 32 44Q55 41 55 7M32 44L25 52 32 60 39 52Z',
+    Pulseira: 'M32 10a22 22 0 1 0 .1 0M32 17a15 15 0 1 0 .1 0M28 8H36V19H28Z',
+    Lenço: 'M8 9H56L32 55ZM18 15H46L32 42ZM32 55L41 60',
+    Postal: 'M5 13H59V51H5ZM34 19V45M44 19H53V28H44ZM40 35H53M40 41H50M10 37L18 25 29 37Z',
+    Bilhete: 'M5 16H59V26a6 6 0 0 0 0 12V48H5V38a6 6 0 0 0 0-12ZM42 16V21M42 27V36M42 42V48M16 27H32M16 35H28'
+  };
   const defaults = {
     likes: ['Música', 'Fotografia', 'Culinária', 'Viagens', 'Dança', 'Livros', 'Animais', 'Natureza', 'Desporto', 'Jardinagem', 'Cinema', 'Artes'],
-    object: ['Carta', 'Relógio', 'Livro', 'Fotografia', 'Chave', 'Chávena', 'Caixa', 'Caderno',
-      'Máquina fotográfica', 'Bicicleta', 'Guitarra', 'Disco', 'Cassete', 'Telefone', 'Mala',
-      'Boneca', 'Brinquedo', 'Avental', 'Anel', 'Colar', 'Pulseira', 'Lenço', 'Postal', 'Bilhete'],
+    object: Object.keys(drawings),
     traits: ['Aventureira', 'Carinhosa', 'Reservada', 'Divertida', 'Sonhadora', 'Teimosa',
       'Criativa', 'Organizada', 'Espontânea', 'Curiosa']
   };
@@ -49,19 +73,13 @@
           if (profile.includes(term)) direct.push(value);
           else if (passage(book, term, key)) story.push(value);
         }
-        // Cada grupo vale 40 pontos. Uma menção na história pesa metade.
-        score += 40 * (direct.length + story.length / 2) / answers[key].size;
+        // Cada grupo vale 50 pontos. Uma menção na história pesa metade.
+        score += 50 * (direct.length + story.length / 2) / answers[key].size;
         if (direct.length) reasons.push((key === 'likes' ? 'Gostos' : 'Personalidade') + ' · ' + direct.join(', '));
         if (story.length) reasons.push('Nas histórias · ' + story.join(', '));
       }
-      const age = tags(book, 'age')[0];
-      const gap = age && Number.isFinite(Number(age)) ? Math.abs(Number(age) - Number(answers.age)) : Infinity;
-      if (Number.isFinite(gap)) {
-        score += 20 / (1 + gap / 5);
-        reasons.push(gap === 0 ? 'Têm a mesma idade' : 'Idade no livro · ' + age + ' anos');
-      }
-      return {book, score, gap, reasons};
-    }).filter(row => row.score > 0).sort((a, b) => b.score - a.score || a.gap - b.gap);
+      return {book, score, reasons};
+    }).filter(row => row.score > 0).sort((a, b) => b.score - a.score);
   }
   let timeout;
   let faceSession;
@@ -108,11 +126,11 @@
     panel.querySelector('.options').before(line);
   }
   function questionnaire() {
-    const answers = {likes: new Set(), traits: new Set(), age: ''};
+    const answers = {likes: new Set(), traits: new Set()};
     function step(key) {
       const first = key === 'likes';
       const selected = answers[key];
-      const title = first ? '1 de 3 · Do que gostas?' : '2 de 3 · Que traços te descrevem?';
+      const title = first ? '1 de 2 · Do que gostas?' : '2 de 2 · Que traços te descrevem?';
       const toggle = (label, button) => {
         if (selected.has(label)) selected.delete(label);
         else selected.add(label);
@@ -126,42 +144,50 @@
       grid.classList.add('quiz');
       [...grid.children].forEach(button => button.setAttribute('aria-pressed', String(selected.has(button.textContent))));
       const next = document.createElement('button');
-      next.textContent = 'Continuar';
+      next.textContent = first ? 'Continuar' : 'Ver resultado';
       next.className = 'primary';
       next.dataset.dwell = '';
       next.disabled = !selected.size;
-      next.onclick = () => first ? step('traits') : age();
+      next.onclick = () => first ? step('traits') : showMatches(rank(answers), () => step('traits'));
       panel.querySelector('nav').append(next);
     }
-    function age() {
-      function update(value) {
-        answers.age = value;
-        panel.firstChild.textContent = '3 de 3 · Que idade tens? ' + (value || '___');
-        submit.disabled = !value;
-      }
-      const keys = [...'1234567890'].map(n => [n, () => {
-        const value = Number(answers.age + n);
-        if (value <= 125) update(String(value));
-      }]);
-      keys.push(['Apagar', () => update(answers.age.slice(0, -1))], ['Ver resultado', result]);
-      screen('', keys, () => step('traits'));
-      const grid = panel.querySelector('.options');
-      grid.classList.add('quiz');
-      const submit = grid.lastElementChild;
-      submit.className = 'primary';
-      update(answers.age);
-    }
-    function result() {
-      const found = rank(answers)[0];
-      if (!found) return screen('Ainda não há informação suficiente para comparar.', [], age);
-      screen(found.book.name, [['Abrir livro', () => {
-        close();
-        openBook(found.book.id);
-      }], ['Recomeçar', questionnaire]], age);
-      note('A pessoa mais parecida contigo segundo as tuas respostas.');
-      found.reasons.forEach(note);
-    }
     step('likes');
+  }
+
+  function showMatches(list, back, index = 0) {
+    if (!list.length) return screen('Não encontrámos uma correspondência para estas escolhas.', [], back);
+    const {book, reasons} = list[index];
+    screen(book.name, [['Abrir livro', () => {
+      close();
+      openBook(book.id);
+    }], ['Outra descoberta', menu]], back, list.length > 1 ?
+      () => showMatches(list, back, (index + 1) % list.length) : null);
+    if (list.length > 1) note((index + 1) + ' de ' + list.length + ' pessoas');
+    reasons.forEach(note);
+  }
+
+  function age() {
+    let input = '';
+    function update(value) {
+      input = value;
+      panel.firstChild.textContent = 'Que idade tens? ' + (input || '___');
+      submit.disabled = !input;
+    }
+    const keys = [...'1234567890'].map(n => [n, () => {
+      const value = Number(input + n);
+      if (value <= 125) update(String(value));
+    }]);
+    keys.push(['Apagar', () => update(input.slice(0, -1))], ['Ver resultado', () => {
+      const same = books.filter(book => Number(tags(book, 'age')[0]) === Number(input));
+      if (!same.length) return screen('Ainda não há ninguém com essa idade.', [['Escolher outra idade', age]], menu);
+      showMatches(same.map(book => ({book, reasons: ['Têm a mesma idade · ' + input + (input === '1' ? ' ano' : ' anos')]})), age);
+    }]);
+    screen('', keys, menu);
+    const grid = panel.querySelector('.options');
+    grid.classList.add('quiz');
+    const submit = grid.lastElementChild;
+    submit.className = 'primary';
+    update('');
   }
 
   function objects(offset = 0) {
@@ -185,6 +211,17 @@
     screen(options.length ? 'O que tem cada objeto para revelar?' : 'Ainda não há objetos nas histórias.',
       options.slice(offset, offset + 6).map(label => [label, () => reveal(label)]), menu,
       options.length > 6 ? () => objects(offset + 6) : null);
+    const gallery = panel.querySelector('.options');
+    gallery.classList.add('gallery');
+    for (const button of gallery.children) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 64 64');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS(svg.namespaceURI, 'path');
+      path.setAttribute('d', drawings[button.textContent]);
+      svg.append(path);
+      button.append(svg);
+    }
   }
   async function face() {
     screen('Olha de frente para a câmara', [], menu);
@@ -199,7 +236,7 @@
     try {
       const match = await compareBookFaces($('#camera'), signal, message => {
         status.textContent = message;
-        if (message.startsWith('A comparar')) preview.hidden = true;
+
       });
       if (signal.aborted) return;
       if (!match || !books.includes(match.book)) return retry('Não encontrei um retrato individual para comparar.');
@@ -212,16 +249,21 @@
       portrait.src = match.src;
       const caption = document.createElement('p');
       caption.textContent = 'O retrato com os traços mais parecidos com os teus.';
-      panel.firstChild.after(portrait, caption);
+      const pair = document.createElement('div');
+      pair.className = 'face-pair';
+      preview.srcObject = $('#camera').srcObject;
+      pair.append(preview, portrait);
+      panel.firstChild.after(pair, caption);
     } catch (error) {
       if (!signal.aborted) retry('Não foi possível analisar o rosto. Verifica a câmara e a ligação à Internet.');
     }
   }
   function menu() {
     screen('Como queres descobrir uma pessoa?', [
-      ['Questionário', questionnaire, 'Descobre com quem tens mais em comum'],
-      ['Pelo meu rosto', face, 'A câmara compara o teu rosto sem guardar a imagem'],
-      ['Pelos objetos', () => objects(), 'Descobre as histórias que cada objeto guarda']
+      ['Pelo meu rosto', face, 'Compara o teu rosto com os retratos, sem guardar a imagem'],
+      ['A minha personalidade', questionnaire, 'Escolhe os teus gostos e traços de personalidade'],
+      ['A mesma idade', age, 'Encontra alguém da tua idade'],
+      ['Explorar um objeto', () => objects(), 'Descobre a história por trás de cada objeto']
     ]);
     panel.querySelector('.options').classList.add('routes');
   }
