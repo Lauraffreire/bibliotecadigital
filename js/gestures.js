@@ -184,6 +184,10 @@ function processHands(result, now) {
   cursor.hidden = false;
   cursor.style.left = x + 'px';
   cursor.style.top = y + 'px';
+  if ($('#discovery')?.hidden === false) {
+    dwellAt(x, y, pointing, now);
+    return;
+  }
   if (coverClosed) {
     dwellAt(x, y, pointing, now);
     if (coverClosed && detectCoverSwipe(palm, open, now)) {
