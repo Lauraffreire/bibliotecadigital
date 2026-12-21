@@ -131,7 +131,7 @@
 
   function showMatches(list, back, index = 0) {
     if (!list.length) return screen('Não encontrámos uma correspondência para estas escolhas.', [], back);
-    const {book, reasons, score} = list[index];
+    const {book, reasons, ageCaption} = list[index];
     screen(book.name, [['Abrir livro', () => {
       close();
       openBook(book.id);
@@ -141,9 +141,9 @@
     result.className = 'match-result';
     const details = document.createElement('div');
     const caption = document.createElement('strong');
-    caption.textContent = score === undefined ? 'Esta pessoa tem a tua idade.' :
+    caption.textContent = ageCaption || (
       index ? 'Também tens coisas em comum com esta pessoa.' :
-      'Pelas tuas respostas, esta é a pessoa com quem mais te pareces.';
+      'Pelas tuas respostas, esta é a pessoa com quem mais te pareces.');
     details.append(caption);
     for (const reason of reasons) {
       const line = document.createElement('p');
@@ -171,9 +171,24 @@
       if (value <= 125) update(String(value));
     }]);
     keys.push(['Apagar', () => update(input.slice(0, -1))], ['Ver resultado', () => {
-      const same = books.filter(book => Number(tags(book, 'age')[0]) === Number(input));
-      if (!same.length) return screen('Ainda não há ninguém com essa idade.', [['Escolher outra idade', age]], menu);
-      showMatches(same.map(book => ({book, reasons: ['Têm a mesma idade · ' + input + (input === '1' ? ' ano' : ' anos')]})), age);
+      const closest = [];
+      let minimum = Infinity;
+      for (const book of books) {
+        const raw = String(book.discovery?.age ?? '').trim();
+        const years = Number(raw);
+        if (!raw || !Number.isInteger(years) || years < 0 || years > 125) continue;
+        const difference = Math.abs(years - Number(input));
+        if (difference > minimum) continue;
+        if (difference < minimum) closest.length = 0;
+        minimum = difference;
+        closest.push({
+          book,
+          ageCaption: difference === 0 ? 'Esta pessoa tem a tua idade.' : 'Esta pessoa tem a idade mais próxima da tua.',
+          reasons: [years + (years === 1 ? ' ano' : ' anos')]
+        });
+      }
+      if (!closest.length) return screen('Ainda não há livros com idade indicada.', [], menu);
+      showMatches(closest, age);
     }]);
     screen('', keys, menu);
     const grid = panel.querySelector('.options');

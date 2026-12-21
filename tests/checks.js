@@ -74,7 +74,10 @@
     ['A mesma idade','2','1','Ver resultado'].forEach(select);
     assert(document.querySelector('#discovery-title').textContent === 'Outra pessoa', 'Mesma idade');
     ['Voltar','2','2','Ver resultado'].forEach(select);
-    assert(document.querySelector('#discovery-title').textContent.includes('ninguém'), 'Sem aproximação da idade');
+    assert(document.querySelector('#discovery-title').textContent === 'Outra pessoa', '21 é a idade mais próxima de 22');
+    assert(document.querySelector('.match-result').textContent.includes('21 anos'), 'Mostrar a idade real');
+    ['Voltar','2','3','Ver resultado'].forEach(select);
+    assert(document.querySelector('#discovery-title').textContent === testBook.name, '24 é a idade mais próxima de 23');
     select('Voltar');
     select('Estante');
     books = savedBooks;
