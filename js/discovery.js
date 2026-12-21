@@ -69,11 +69,6 @@
     panel.hidden = false;
     panel.innerHTML = '<h2 id="discovery-title"></h2><div class="options"></div><nav></nav>';
     panel.firstChild.textContent = title;
-    const logo = document.querySelector('.installation-title .brand-wordmark')?.cloneNode(true);
-    if (logo) {
-      logo.setAttribute('aria-hidden', 'true');
-      panel.append(logo);
-    }
     function add(parent, [label, action, detail]) {
       const button = document.createElement('button');
       button.dataset.dwell = '';

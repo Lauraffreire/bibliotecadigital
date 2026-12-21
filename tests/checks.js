@@ -83,10 +83,10 @@
     books = savedBooks;
     const logo = document.querySelector('.installation-title');
     const discoverButton = document.querySelector('#discover');
-    assert(discoverButton.getBoundingClientRect().right <= logo.getBoundingClientRect().left &&
+    assert(logo.getBoundingClientRect().right <= discoverButton.getBoundingClientRect().left &&
       getComputedStyle(discoverButton).backgroundColor === 'rgb(255, 255, 255)' &&
       getComputedStyle(discoverButton, '::after').maskImage !== 'none',
-      'Botão branco com seta recortada à esquerda do logótipo');
+      'Logótipo à esquerda do botão de descoberta');
     const invitation = document.querySelector('footer .website-invitation');
     const shelf = document.querySelector('#shelf');
     assert(logo.querySelector('.brand-wordmark') && !logo.nextElementSibling &&
@@ -155,9 +155,9 @@
     if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       assert(coverPreview.getAnimations({subtree: true}).length > 0, 'O livro sai da estante e roda para mostrar a capa');
     }
-    assert(logo.getBoundingClientRect().left > innerWidth / 2 &&
+    assert(getComputedStyle(logo).visibility === 'hidden' &&
       document.querySelector('#book-contribution').getBoundingClientRect().left < innerWidth / 2,
-      'Leitura com logótipo à direita e código à esquerda');
+      'Leitura sem logótipo e com código à esquerda');
     move(-1, time + 500);
     assert(!coverPreview.hidden, 'O gesto de recuar mantém a capa fechada');
     const coverBounds = coverSlotBounds();

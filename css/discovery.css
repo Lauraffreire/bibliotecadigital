@@ -8,7 +8,7 @@
   position: fixed;
   z-index: 6;
   top: var(--corner-top);
-  left: var(--corner-left);
+  left: calc(var(--corner-left) + var(--logo-width) + 12px);
   display: inline-flex;
   align-items: center;
   gap: .55em;
@@ -38,13 +38,6 @@
   color: var(--paper);
   text-align: center;
   font: clamp(15px,2.5vmin,32px)/1.25 var(--sans);
-}
-#discovery > .brand-wordmark {
-  position: absolute;
-  top: var(--corner-top);
-  right: var(--corner-right);
-  width: var(--logo-width);
-  pointer-events: none;
 }
 #discovery h2 {
   width: min(74vw, 24em);

@@ -190,7 +190,7 @@ body.installation-site {
 .installation-site header {
   flex: 0 0 auto;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
   gap: clamp(6px, 1.2dvh, 12px);
   padding: var(--corner-top) var(--corner-right) 0 var(--corner-left);
@@ -332,8 +332,13 @@ body.installation-site {
   }
 }
 
+.installation-site:has(#discovery:not([hidden])) header,
 .installation-site.reading header {
-  min-height: calc(var(--corner-top) + 76px);
+  visibility: hidden;
+}
+
+.installation-site.reading header {
+  height: calc(var(--corner-top) + 76px);
 }
 
 .installation-site.reading .website-invitation {
