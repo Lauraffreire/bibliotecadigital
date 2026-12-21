@@ -50,6 +50,9 @@ function bookPages(book) {
     photo: photoSource(memory.media) ? memory.media : null
   });
   }
+  if (typeof book.recognitionSigns === 'string' && book.recognitionSigns.trim()) {
+    pages.push({title: 'Sinais de reconhecimento', text: book.recognitionSigns.trim()});
+  }
   if (!pages.length) pages.push({
     title: 'Uma história por começar',
     text: 'As primeiras memórias vão dar vida a estas páginas.'

@@ -32,6 +32,10 @@ async function bookPortraits(book) {
     for (const src of authorizedPortraits(book)) {
       const shape = book.faceProfiles?.[await portraitKey(src)];
       if (validProportions(shape)) matches.push({ book, src, shape });
+      else if (book.homenagemVersao === 2 && book.pages?.some(page =>
+        page.elements?.some(item => item.id?.endsWith?.('-retrato-foto') && item.src === src))) {
+        matches.push({ book, src, shape: null });
+      }
     }
     const demo = await originalDemoPortrait(book);
     if (demo && !matches.some(match => match.src === demo.src)) matches.push(demo);
@@ -48,6 +52,17 @@ async function compareBookFaces(camera, signal, status) {
   status('A preparar a comparação…');
   const reader = await createFaceReader(signal);
   try {
+    // Os retratos fictícios de 11 chegam sem medidas. Guardá-las só nesta sessão.
+    for (const candidate of candidates) {
+      if (candidate.shape) continue;
+      signal.throwIfAborted();
+      const photo = new Image();
+      photo.src = candidate.src;
+      try { await photo.decode(); } catch { continue; }
+      const shape = reader.measure(photo, photo.naturalWidth, photo.naturalHeight);
+      if (validProportions(shape)) candidate.shape = shape;
+    }
+    if (!candidates.some(candidate => candidate.shape)) return null;
     const samples = [];
     while (samples.length < 3) {
       await new Promise(resolve => setTimeout(resolve, 180));
@@ -66,7 +81,7 @@ async function compareBookFaces(camera, signal, status) {
     status('A comparar os traços…');
     let best = null;
     for (const candidate of candidates) {
-      if (!books.includes(candidate.book)) continue;
+      if (!candidate.shape || !books.includes(candidate.book)) continue;
       const score = candidate.shape.reduce((sum, value, i) => sum + (value - visitor[i]) ** 2, 0);
       if (!best || score < best.score) best = {...candidate, score};
     }
