@@ -244,10 +244,15 @@
     const back = panel.querySelector('nav button');
     back.classList.add('discovery-back');
     back.setAttribute('aria-label', 'Voltar à estante');
+    const bands = [[[10, 3], [17, 3], [91, 3]], [[5, 3], [12.5, 2.5]], [[85, 3]]];
+    let index = 0;
     for (const button of routes.children) {
       const title = button.firstChild.textContent;
       button.setAttribute('aria-label', title + '. ' + button.querySelector('small').textContent);
-      button.insertAdjacentHTML('beforeend', brandLettering(title));
+      const stripes = bands[index++].map(([x, width]) =>
+        '<rect x="' + x + '%" width="' + width + '%" height="100%"/>').join('');
+      button.insertAdjacentHTML('beforeend',
+        '<svg class="spine-bands" aria-hidden="true">' + stripes + '</svg>' + brandLettering(title));
     }
   }
   // Contornos das letras recortadas da identidade visual.

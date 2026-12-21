@@ -98,7 +98,7 @@
   transform: translateX(-4px);
 }
 #discovery .routes {
-  width: min(88vw, 100dvh);
+  width: min(79.2vw, 90dvh);
   grid-template-columns: 1fr;
   justify-items: center;
   align-items: center;
@@ -111,7 +111,7 @@
   --label: 70%;
   padding: 0;
   width: 85%;
-  height: min(14vw, 15dvh);
+  height: min(12.6vw, 13.5dvh);
   font-size: 0;
   color: var(--paper);
   background: var(--wine);
@@ -119,18 +119,19 @@
   transform: rotate(var(--angle));
   clip-path: polygon(0 5%,4% 0,96% 1%,100% 7%,99% 97%,96% 100%,4% 99%,1% 95%);
 }
-#discovery .routes > button::before {
-  content: '';
+#discovery .routes > button .spine-bands {
+  width: 100%;
   position: absolute;
   inset: 0;
-  background: var(--bands);
+  height: 100%;
+  fill: var(--band);
+  pointer-events: none;
 }
 #discovery .routes > button:first-child {
   --band: var(--wine);
   --angle: 1.5deg;
   --centre: 53%;
   --label: 61%;
-  --bands: linear-gradient(90deg,transparent 10%,var(--band) 10% 13%,transparent 13% 17%,var(--band) 17% 20%,transparent 20% 91%,var(--band) 91% 94%,transparent 94%);
   color: var(--wine);
   background-color: var(--paper);
   clip-path: polygon(0 3%,1% 0,99% 0,100% 3%,99.6% 98%,99% 100%,1% 100%,.5% 98%);
@@ -138,14 +139,12 @@
 #discovery .routes > button:nth-child(2) {
   --angle: .7deg;
   --centre: 53%;
-  --bands: linear-gradient(90deg,transparent 5%,var(--band) 5% 8%,transparent 8% 12.5%,var(--band) 12.5% 15%,transparent 15%);
   width: 99%;
   clip-path: polygon(0 7%,3% 0,94% 1%,97% 6%,100% 97%,96% 100%,3% 97%,0 93%);
 }
 #discovery .routes > button:nth-child(3) {
   --angle: 1.2deg;
   --centre: 45%;
-  --bands: linear-gradient(90deg,transparent 85%,var(--band) 85% 88%,transparent 88%);
   width: 74%;
   background-color: #f43220;
 }
@@ -162,8 +161,8 @@
 @media (max-aspect-ratio: 1/1) {
   #discovery:has(.routes) { gap: 6dvh; }
   #discovery:has(.routes) h2 { font-size: 5.5vw; }
-  #discovery .routes { width: 94vw; }
-  #discovery .routes > button { height: 16vw; }
+  #discovery .routes { width: 85vw; }
+  #discovery .routes > button { height: 14.4vw; }
 }
 #discovery .quiz { grid-template-columns: repeat(3,minmax(0,1fr)); }
 #discovery .quiz > button {
