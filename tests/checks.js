@@ -84,6 +84,7 @@
     const logo = document.querySelector('.installation-title');
     const discoverButton = document.querySelector('#discover');
     assert(logo.getBoundingClientRect().right <= discoverButton.getBoundingClientRect().left &&
+      discoverButton.getBoundingClientRect().right > innerWidth * .85 &&
       getComputedStyle(discoverButton).backgroundColor === 'rgb(255, 255, 255)' &&
       getComputedStyle(discoverButton, '::after').maskImage !== 'none',
       'Logótipo à esquerda do botão de descoberta');

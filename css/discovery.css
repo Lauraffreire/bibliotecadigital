@@ -8,7 +8,7 @@
   position: fixed;
   z-index: 6;
   top: var(--corner-top);
-  left: calc(var(--corner-left) + var(--logo-width) + 12px);
+  right: var(--corner-right);
   display: inline-flex;
   align-items: center;
   gap: .55em;
