@@ -12,7 +12,7 @@
   display: inline-flex;
   align-items: center;
   gap: .55em;
-  max-width: calc(100vw - var(--corner-left) - var(--corner-right) - clamp(96px, 10vw, 150px) - 12px);
+  max-width: calc(100vw - var(--corner-left) - var(--corner-right) - var(--logo-width) - 12px);
   border: 0;
   background: #fff;
   color: var(--wine);
@@ -43,7 +43,7 @@
   position: absolute;
   top: var(--corner-top);
   right: var(--corner-right);
-  width: min(10vw,15vh);
+  width: var(--logo-width);
   pointer-events: none;
 }
 #discovery h2 {
@@ -98,7 +98,7 @@
   padding: 0;
   font-size: 0;
   background: transparent;
-  color: var(--cream);
+  color: #fff;
 }
 #discovery .discovery-back::before { width: 86%; }
 #discovery:has(.routes) nav > button.discovery-back:is(:hover,.pointing,:focus-visible) {

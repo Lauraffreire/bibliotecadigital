@@ -197,7 +197,7 @@ body.installation-site {
 }
 
 .installation-site h1.installation-title {
-  width: clamp(96px, 10vw, 150px);
+  width: var(--logo-width);
   margin: 0;
 }
 
@@ -360,7 +360,7 @@ body.installation-site {
   position: fixed;
   inset: var(--corner-top) auto auto calc(var(--corner-left) + clamp(48px, 4vw, 72px) + 10px);
   z-index: 20;
-  max-width: calc(100vw - var(--corner-left) - var(--corner-right) - clamp(96px, 10vw, 150px) - clamp(48px, 4vw, 72px) - 20px);
+  max-width: calc(100vw - var(--corner-left) - var(--corner-right) - var(--logo-width) - clamp(48px, 4vw, 72px) - 20px);
   margin: 0;
   color: var(--paper);
   font-size: clamp(.875rem, 2vh, 1.125rem);
@@ -432,6 +432,7 @@ body.installation-site {
 }
 
 .installation-site {
+  --logo-width: clamp(96px, 10vw, 150px);
   --corner-top: max(clamp(12px, 2.5vw, 34px), env(safe-area-inset-top));
   --corner-left: max(clamp(12px, 3vw, 42px), env(safe-area-inset-left));
   --corner-right: max(clamp(12px, 3vw, 42px), env(safe-area-inset-right));
@@ -446,7 +447,7 @@ body.installation-site {
   z-index: 20;
 }
 
-.installation-site #return-shelf::before { width: 86%; }
+.installation-site #return-shelf::before { width: 86%; background: #fff; }
 
 .installation-site #photo-view .close {
   right: auto;
