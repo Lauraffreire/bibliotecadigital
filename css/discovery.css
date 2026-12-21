@@ -280,14 +280,6 @@
   rotate: 0deg;
 }
 #discovery .face-guide video { aspect-ratio: 4 / 3; }
-#discovery .face-guide::after {
-  content: '';
-  position: absolute;
-  inset: 1.4vmin 1.4vmin auto;
-  aspect-ratio: 4 / 3;
-  background: radial-gradient(ellipse 23% 41% at center, transparent 98%, #fffdfdda 99% 100%, #2c201d42 101%);
-  pointer-events: none;
-}
 #discovery .face-guide figcaption { min-height: 8dvh; padding: .35em; }
 #discovery .face-privacy { font-size: .88em; }
 #discovery .match-result > div:last-child { background: var(--cream); color: var(--wine); padding: 3vmin; clip-path: var(--cut); }

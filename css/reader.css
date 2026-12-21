@@ -48,12 +48,8 @@
   transform: rotateY(180deg);
 }
 
-.opening-cover .reader-leaf {
-  --leaf-start: -50%;
-}
-
 @keyframes reader-turn-leaf {
-  from { transform: translateX(var(--leaf-start, 0%)) rotateY(0deg); }
+  from { transform: rotateY(0deg); }
   to { transform: rotateY(var(--turn-angle, -180deg)); }
 }
 
