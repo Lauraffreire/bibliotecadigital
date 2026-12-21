@@ -397,13 +397,14 @@ body.installation-site {
   min-height: 0;
 }
 
-.installation-site #cover-preview {
+.installation-site #reader #cover-preview {
   display: flex;
-  justify-content: flex-end;
+  aspect-ratio: 5 / 7;
+  max-height: 126vw;
 }
 
 #cover-preview > .sheet {
-  width: 50%;
+  width: 100%;
   height: 100%;
 }
 
@@ -428,8 +429,12 @@ body.installation-site {
   padding: 6px 14px;
 }
 
+.installation-site #reader:has(#cover-preview:not([hidden])) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
 .installation-site #reader:has(#cover-preview:not([hidden])) .pagination {
-  visibility: hidden;
+  display: none;
 }
 
 .installation-site.reading #reader {

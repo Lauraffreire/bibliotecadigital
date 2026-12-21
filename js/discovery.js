@@ -78,9 +78,13 @@
       panel.querySelector(parent).append(button);
     }
     options.forEach(option => add('.options', option));
-    if (back) add('nav', ['Voltar', back]);
+    const arrow = document.createElement('button');
+    arrow.className = 'discovery-back';
+    arrow.dataset.dwell = '';
+    arrow.setAttribute('aria-label', back ? 'Voltar' : 'Voltar à estante');
+    arrow.onclick = back || close;
+    panel.append(arrow);
     if (more) add('nav', ['Ver mais', more]);
-    add('nav', ['Estante', close]);
   }
   function note(text) {
     const line = document.createElement('p');
@@ -236,9 +240,6 @@
     ]);
     const routes = panel.querySelector('.options');
     routes.classList.add('routes');
-    const back = panel.querySelector('nav button');
-    back.classList.add('discovery-back');
-    back.setAttribute('aria-label', 'Voltar à estante');
     const bands = [[[10, 3], [17, 3], [91, 3]], [[5, 3], [12.5, 2.5]], [[85, 3]]];
     let index = 0;
     for (const button of routes.children) {

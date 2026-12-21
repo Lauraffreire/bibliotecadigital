@@ -121,9 +121,7 @@ function renderCover() {
 }
 
 function coverSlotBounds() {
-  const bounds = $('#cover-preview').getBoundingClientRect();
-  return {left: bounds.left + bounds.width / 2, right: bounds.right,
-    top: bounds.top, bottom: bounds.bottom, width: bounds.width / 2, height: bounds.height};
+  return $('#cover-preview').getBoundingClientRect();
 }
 
 function openCover() {

@@ -157,11 +157,13 @@
       assert(coverPreview.getAnimations({subtree: true}).length > 0, 'O livro sai da estante e roda para mostrar a capa');
     }
     assert(getComputedStyle(logo).visibility === 'hidden' &&
-      document.querySelector('#book-contribution').getBoundingClientRect().left < innerWidth / 2,
-      'Leitura sem logótipo e com código à esquerda');
+      document.querySelector('#book-contribution').getBoundingClientRect().right > innerWidth / 2,
+      'Leitura sem logótipo e com código à direita');
     move(-1, time + 500);
     assert(!coverPreview.hidden, 'O gesto de recuar mantém a capa fechada');
     const coverBounds = coverSlotBounds();
+    assert(Math.abs(coverBounds.left + coverBounds.width / 2 - innerWidth / 2) < 2,
+      'A capa fechada fica centrada no ecrã');
     const swipe = (start, positions, pose = hand, height = .5) => {
       const y = (coverBounds.top + height * coverBounds.height) / innerHeight;
       for (const [index, position] of positions.entries()) {

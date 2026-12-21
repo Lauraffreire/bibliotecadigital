@@ -76,13 +76,15 @@
 #discovery small { display: block; font-size: .82em; margin-top: .3em; font-weight: 400; }
 /* Lombadas horizontais do menu de descoberta. */
 #discovery:has(.routes) { gap: 6dvh; }
-#discovery:has(.routes) nav {
-  position: absolute;
+#discovery nav:empty { display: none; }
+#discovery:has(.routes) h2 { font-size: min(4.5vmin, 56px); }
+#discovery > button.discovery-back {
+  position: fixed;
   top: var(--corner-top);
   left: var(--corner-left);
-}
-#discovery:has(.routes) h2 { font-size: min(4.5vmin, 56px); }
-#discovery:has(.routes) nav > button.discovery-back {
+  z-index: 2;
+  border: 0;
+  cursor: pointer;
   display: grid;
   place-items: center;
   width: clamp(48px, 4vw, 72px);
@@ -94,7 +96,7 @@
   color: #fff;
 }
 #discovery .discovery-back::before { width: 86%; }
-#discovery:has(.routes) nav > button.discovery-back:is(:hover,.pointing,:focus-visible) {
+#discovery > button.discovery-back:is(:hover,.pointing,:focus-visible) {
   transform: translateX(-4px);
 }
 #discovery .routes {
