@@ -137,6 +137,7 @@ body.installation-site .shelf-slide {
 }
 
 /* O mesmo desenho recortado dos bot?es do site. */
+.installation-site #discover::after,
 .installation-site :is(#return-shelf, #previous, #next, .shelf-slide, .discovery-back)::before {
   content: '';
   display: block;
@@ -189,7 +190,7 @@ body.installation-site {
 .installation-site header {
   flex: 0 0 auto;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: center;
   gap: clamp(6px, 1.2dvh, 12px);
   padding: var(--corner-top) var(--corner-right) 0 var(--corner-left);
@@ -331,7 +332,10 @@ body.installation-site {
   }
 }
 
-.installation-site.reading header,
+.installation-site.reading header {
+  min-height: calc(var(--corner-top) + 76px);
+}
+
 .installation-site.reading .website-invitation {
   display: none;
 }
@@ -354,13 +358,13 @@ body.installation-site {
 
 #book-contribution {
   position: fixed;
-  inset: var(--corner-top) var(--corner-right) auto auto;
+  inset: var(--corner-top) auto auto calc(var(--corner-left) + clamp(48px, 4vw, 72px) + 10px);
   z-index: 20;
-  max-width: calc(100vw - var(--corner-left) - var(--corner-right) - 72px);
+  max-width: calc(100vw - var(--corner-left) - var(--corner-right) - clamp(96px, 10vw, 150px) - clamp(48px, 4vw, 72px) - 20px);
   margin: 0;
   color: var(--paper);
   font-size: clamp(.875rem, 2vh, 1.125rem);
-  text-align: right;
+  text-align: left;
   overflow-wrap: anywhere;
 }
 
@@ -445,6 +449,8 @@ body.installation-site {
 .installation-site #return-shelf::before { width: 86%; }
 
 .installation-site #photo-view .close {
+  right: auto;
+  left: var(--corner-left);
   display: grid;
   place-items: center;
   border: 0;

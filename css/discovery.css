@@ -8,16 +8,23 @@
   position: fixed;
   z-index: 6;
   top: var(--corner-top);
-  right: var(--corner-right);
+  left: var(--corner-left);
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  max-width: calc(100vw - var(--corner-left) - var(--corner-right) - clamp(96px, 10vw, 150px) - 12px);
   border: 0;
-  background: var(--cream);
+  background: #fff;
   color: var(--wine);
   font-size: clamp(16px,2.4vmin,30px);
   font-weight: 700;
   padding: .8em 1.4em;
   border-radius: 2em;
 }
-#discover::after { content: ' →'; }
+.installation-site #discover::after { width: 1.3em; transform: scaleX(-1); }
+@media (max-width: 480px) {
+  #discover { padding: .6em .85em; font-size: 15px; }
+}
 .reading #discover, #discover[hidden] { display: none; }
 #discovery:not([hidden]) {
   position: fixed;
@@ -35,7 +42,7 @@
 #discovery > .brand-wordmark {
   position: absolute;
   top: var(--corner-top);
-  left: var(--corner-left);
+  right: var(--corner-right);
   width: min(10vw,15vh);
   pointer-events: none;
 }
@@ -79,7 +86,7 @@
 #discovery:has(.routes) nav {
   position: absolute;
   top: var(--corner-top);
-  right: var(--corner-right);
+  left: var(--corner-left);
 }
 #discovery:has(.routes) h2 { font-size: min(4.5vmin, 56px); }
 #discovery:has(.routes) nav > button.discovery-back {
