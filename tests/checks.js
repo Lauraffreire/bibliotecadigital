@@ -41,7 +41,8 @@
         memories: [{text: 'Guardei uma carta na gaveta.'}]}
     ];
     const select = label => {
-      const button = [...document.querySelectorAll('#discovery button')].find(b => b.firstChild.textContent === label);
+      const button = [...document.querySelectorAll('#discovery button')].find(b =>
+        b.firstChild?.textContent === label || b.getAttribute('aria-label') === label);
       if (!button || button.disabled) throw Error('Opção indisponível: ' + label);
       button.click();
     };
@@ -52,9 +53,17 @@
     assert(bounds[0].bottom <= bounds[1].top && bounds[1].bottom <= bounds[2].top &&
       bounds[2].bottom <= innerHeight, 'Três lombadas numa coluna');
     const compare = window.compareBookFaces;
-    window.compareBookFaces = async () => ({book: books[1], src: testPhoto});
+    window.compareBookFaces = async (_, signal, status) => {
+      status('Mantém o rosto centrado…');
+      return {book: books[1], src: testPhoto};
+    };
     select('Pelo meu rosto');
+    assert(document.querySelector('.face-guide video') &&
+      document.querySelector('.face-guide [role=status]')?.textContent === 'Mantém o rosto centrado…',
+      'A moldura apresenta a câmara e a orientação atual');
     await wait();
+    assert(document.querySelectorAll('.face-pair .album-photo').length === 2 &&
+      document.querySelector('.face-pair .match-cover'), 'Dois retratos e a capa do livro');
     assert(document.querySelector('.face-pair video')?.srcObject === document.querySelector('#camera').srcObject &&
       document.querySelector('.face-pair img')?.src === testPhoto, 'Mostrar os dois rostos');
     window.compareBookFaces = compare;
@@ -69,7 +78,8 @@
     assert(document.querySelector('#discovery-title').textContent === testBook.name, 'Combinar gostos e personalidade sem idade');
     select('Ver mais');
     assert(document.querySelector('#discovery-title').textContent === 'Outra pessoa', 'Mostrar a afinidade seguinte');
-    select('Estante');
+    select('Outra descoberta');
+    select('Voltar à estante');
     document.querySelector('#discover').click();
     ['A mesma idade','2','1','Ver resultado'].forEach(select);
     assert(document.querySelector('#discovery-title').textContent === 'Outra pessoa', 'Mesma idade');
@@ -79,7 +89,7 @@
     ['Voltar','2','3','Ver resultado'].forEach(select);
     assert(document.querySelector('#discovery-title').textContent === testBook.name, '24 é a idade mais próxima de 23');
     select('Voltar');
-    select('Estante');
+    select('Voltar à estante');
     books = savedBooks;
     const logo = document.querySelector('.installation-title');
     const discoverButton = document.querySelector('#discover');
@@ -190,16 +200,19 @@
     const firstSpread = document.querySelector('#spread');
     assert(firstSpread.children[0].textContent.trim() === 'Página de teste' &&
       firstSpread.children[1].textContent.trim() === 'Segunda página', 'Páginas 1 e 2 aparecem na ordem do editor');
+    const rightPageBounds = firstSpread.children[1].getBoundingClientRect();
+    assert(Math.abs(coverBounds.left + coverBounds.width / 2 - rightPageBounds.left) < 1 &&
+      Math.abs(coverBounds.top - rightPageBounds.top) < 1 &&
+      Math.abs(coverBounds.width - rightPageBounds.width) < 1 &&
+      Math.abs(coverBounds.height - rightPageBounds.height) < 1,
+      'Cada página mantém as dimensões e a altura da capa centrada');
     const openingLeaf = firstSpread.querySelector('.reader-leaf');
     if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       assert(openingLeaf?.children[0].textContent.includes('Capa de teste') &&
         openingLeaf.children[1].textContent.trim() === firstSpread.firstElementChild.textContent.trim() &&
         getComputedStyle(firstSpread.firstElementChild).visibility === 'hidden',
         'A capa roda para a esquerda com a página 1 no verso');
-      const rightPageBounds = firstSpread.children[1].getBoundingClientRect();
-      assert(Math.abs(coverBounds.left - rightPageBounds.left) < 1 &&
-        Math.abs(coverBounds.height - rightPageBounds.height) < 1 &&
-        getComputedStyle(openingLeaf).animationName === 'reader-turn-leaf',
+      assert(getComputedStyle(openingLeaf).animationName === 'reader-turn-leaf',
         'A capa parte da mesma posição e usa a mesma rotação das folhas');
       assert(getComputedStyle(firstSpread).boxShadow === 'none',
         'A moldura fica oculta durante a abertura');

@@ -337,22 +337,19 @@ body.installation-site {
   visibility: hidden;
 }
 
-.installation-site.reading header {
-  height: calc(var(--corner-top) + 76px);
-}
-
+.installation-site.reading header,
 .installation-site.reading .website-invitation {
   display: none;
 }
 
 .installation-site #reader {
-  inset: 0 5vw 12px;
+  inset: max(12px, env(safe-area-inset-top)) 5vw 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   justify-items: center;
   align-items: center;
   align-content: stretch;
-  gap: 12px;
+  gap: clamp(5px, 1dvh, 12px);
   min-height: 0;
 }
 
@@ -391,6 +388,7 @@ body.installation-site {
 
 .installation-site #reader :is(#spread, #cover-preview) {
   height: 100%;
+  max-height: 63vw;
   width: auto;
   aspect-ratio: 10 / 7;
   max-width: 100%;
@@ -400,7 +398,6 @@ body.installation-site {
 .installation-site #reader #cover-preview {
   display: flex;
   aspect-ratio: 5 / 7;
-  max-height: 126vw;
 }
 
 #cover-preview > .sheet {
@@ -426,24 +423,18 @@ body.installation-site {
 
 .installation-site #reader .pagination {
   margin: 0;
-  padding: 6px 14px;
+  padding: 0 14px;
 }
 
-.installation-site #reader:has(#cover-preview:not([hidden])) {
-  grid-template-rows: auto minmax(0, 1fr);
-}
-
-.installation-site.reading #reader:has(#cover-preview:not([hidden])) {
-  top: 0;
-  bottom: calc(12px + clamp(72px, 12dvh, 120px));
-}
-
+/* Reservar a mesma altura para a capa e para as páginas. */
 .installation-site #reader:has(#cover-preview:not([hidden])) .pagination {
-  display: none;
+  visibility: hidden;
 }
 
-.installation-site.reading #reader {
-  top: clamp(72px, 12dvh, 120px);
+@media (max-aspect-ratio: 17/10) {
+  .installation-site #reader {
+    top: calc(var(--corner-top) + clamp(48px, 4vw, 72px) + 6px);
+  }
 }
 
 .installation-site {

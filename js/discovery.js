@@ -91,6 +91,20 @@
     line.textContent = text;
     panel.querySelector('.options').before(line);
   }
+  function decorateQuiz(grid) {
+    grid.classList.add('quiz');
+    [...grid.children].forEach((button, index) => {
+      const shape = index % 2
+        ? 'M0 3L3 0H96L99 6L100 96L96 100L4 99L0 92Z'
+        : 'M0 6L4 0L96 1L100 7L99 96L95 100L3 98L1 94Z';
+      const bands = index % 2
+        ? 'M85 .1H87V99.85L85 99.84Z M91 .05H94V99.96L91 99.94Z'
+        : 'M6 .02H9V98.13L6 98.06Z M13 .1H15V98.26L13 98.22Z';
+      button.insertAdjacentHTML('beforeend',
+        '<svg class="quiz-spine" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">' +
+        '<path fill="var(--cover)" d="' + shape + '"/><path fill="var(--band)" d="' + bands + '"/></svg>');
+    });
+  }
   function questionnaire() {
     const answers = {likes: new Set(), traits: new Set()};
     function step(key) {
@@ -107,7 +121,7 @@
         first ? menu : () => step('likes'));
       note(first ? '1 de 2 · Escolhe um ou mais gostos.' : '2 de 2 · Escolhe os traços que te descrevem.');
       const grid = panel.querySelector('.options');
-      grid.classList.add('quiz');
+      decorateQuiz(grid);
       [...grid.children].forEach(button => button.setAttribute('aria-pressed', String(selected.has(button.textContent))));
       const next = document.createElement('button');
       next.textContent = first ? 'Continuar' : 'Ver resultado';
@@ -191,26 +205,40 @@
     }]);
     screen('', keys, menu);
     const grid = panel.querySelector('.options');
-    grid.classList.add('quiz');
+    decorateQuiz(grid);
     const submit = grid.lastElementChild;
     submit.className = 'primary';
     update('');
   }
 
+  function albumPhoto(media, label) {
+    const photo = document.createElement('figure');
+    photo.className = 'album-photo';
+    const legend = document.createElement('figcaption');
+    legend.textContent = label;
+    photo.append(media, legend);
+    return photo;
+  }
+
   async function face() {
-    screen('Olha de frente para a câmara', [], menu);
+    screen('Com quem te pareces?', [], menu);
     faceSession = new AbortController();
     const { signal } = faceSession;
     const preview = document.createElement('video');
     preview.muted = preview.autoplay = preview.playsInline = true;
     preview.srcObject = $('#camera').srcObject;
-    const status = document.createElement('p');
-    panel.querySelector('nav').before(preview, status);
+    const frame = albumPhoto(preview, 'Olha de frente para a câmara');
+    frame.classList.add('face-guide');
+    const status = frame.querySelector('figcaption');
+    status.setAttribute('role', 'status');
+    const privacy = document.createElement('p');
+    privacy.className = 'face-privacy';
+    privacy.textContent = 'A tua imagem não é guardada.';
+    panel.querySelector('nav').before(frame, privacy);
     const retry = message => screen(message, [['Tentar novamente', face]], menu);
     try {
       const match = await compareBookFaces($('#camera'), signal, message => {
-        status.textContent = message;
-
+        if (status.textContent !== message) status.textContent = message;
       });
       if (signal.aborted) return;
       if (!match || !books.includes(match.book)) return retry('Ainda não há retratos autorizados e preparados para comparar.');
@@ -222,11 +250,11 @@
       portrait.alt = 'Fotografia com os traços mais semelhantes';
       portrait.src = match.src;
       const caption = document.createElement('p');
-      caption.textContent = 'Este é o livro da pessoa com os traços mais parecidos com os teus.';
+      caption.textContent = 'Entre os retratos da estante, este é o que mais se parece contigo.';
       const pair = document.createElement('div');
       pair.className = 'face-pair';
       preview.srcObject = $('#camera').srcObject;
-      pair.append(preview, portrait, resultCover(match.book));
+      pair.append(albumPhoto(preview, 'Tu'), albumPhoto(portrait, match.book.name), resultCover(match.book));
       panel.firstChild.after(pair, caption);
     } catch (error) {
       if (!signal.aborted) retry('Não foi possível analisar o rosto. Verifica a câmara e a ligação à Internet.');
