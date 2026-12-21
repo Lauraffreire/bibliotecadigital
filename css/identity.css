@@ -433,6 +433,11 @@ body.installation-site {
   grid-template-rows: auto minmax(0, 1fr);
 }
 
+.installation-site.reading #reader:has(#cover-preview:not([hidden])) {
+  top: 0;
+  bottom: calc(12px + clamp(72px, 12dvh, 120px));
+}
+
 .installation-site #reader:has(#cover-preview:not([hidden])) .pagination {
   display: none;
 }
