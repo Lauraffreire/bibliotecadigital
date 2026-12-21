@@ -363,13 +363,13 @@ body.installation-site {
 
 #book-contribution {
   position: fixed;
-  inset: var(--corner-top) auto auto calc(var(--corner-left) + clamp(48px, 4vw, 72px) + 10px);
+  inset: var(--corner-top) var(--corner-right) auto auto;
   z-index: 20;
-  max-width: calc(100vw - var(--corner-left) - var(--corner-right) - var(--logo-width) - clamp(48px, 4vw, 72px) - 20px);
+  max-width: calc(100vw - var(--corner-left) - var(--corner-right) - clamp(48px, 4vw, 72px) - 20px);
   margin: 0;
   color: var(--paper);
   font-size: clamp(.875rem, 2vh, 1.125rem);
-  text-align: left;
+  text-align: right;
   overflow-wrap: anywhere;
 }
 
